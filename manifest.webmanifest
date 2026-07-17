@@ -1,0 +1,19 @@
+{
+  "name": "WAZA FORGE ── 仕事の技道場",
+  "short_name": "WAZA",
+  "description": "実務画面で覚える、仕事の暗黙知の道場",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0e11",
+  "theme_color": "#0c0e11",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxOTIgMTkyJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzM2JyBmaWxsPScjMGMwZTExJy8+PHJlY3QgeD0nNTInIHk9JzEyMCcgd2lkdGg9Jzg4JyBoZWlnaHQ9JzE1JyByeD0nNCcgZmlsbD0nI2U5YTU0YScvPjxwYXRoIGQ9J002MCAxMjAgTDY5IDkyIEwxMjMgOTIgTDEzMiAxMjAgWicgZmlsbD0nI2M5ODYzYycgc3Ryb2tlPScjOGE2ZjNlJyBzdHJva2Utd2lkdGg9JzInLz48cmVjdCB4PSc5MCcgeT0nNTgnIHdpZHRoPScxMicgaGVpZ2h0PSczNCcgcng9JzMnIGZpbGw9JyM4YTZmM2UnLz48cmVjdCB4PSc3MCcgeT0nMzgnIHdpZHRoPSc1MicgaGVpZ2h0PScyMicgcng9JzUnIGZpbGw9JyNlOGU0ZGEnIHN0cm9rZT0nI2E4OWM4Nicgc3Ryb2tlLXdpZHRoPScyJy8+PGNpcmNsZSBjeD0nMTUwJyBjeT0nNDYnIHI9JzUnIGZpbGw9JyNlOWE1NGEnLz48Y2lyY2xlIGN4PScxNDInIGN5PSc2NCcgcj0nMy41JyBmaWxsPScjZTlhNTRhJyBvcGFjaXR5PScwLjc1Jy8+PGNpcmNsZSBjeD0nMTU2JyBjeT0nNjYnIHI9JzMnIGZpbGw9JyNlOWE1NGEnIG9wYWNpdHk9JzAuNTUnLz48L3N2Zz4K",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

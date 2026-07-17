@@ -1,0 +1,1921 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>WAZA FORGE ── 仕事の技道場</title>
+<meta name="theme-color" content="#0c0e11">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxOTIgMTkyJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzM2JyBmaWxsPScjMGMwZTExJy8+PHJlY3QgeD0nNTInIHk9JzEyMCcgd2lkdGg9Jzg4JyBoZWlnaHQ9JzE1JyByeD0nNCcgZmlsbD0nI2U5YTU0YScvPjxwYXRoIGQ9J002MCAxMjAgTDY5IDkyIEwxMjMgOTIgTDEzMiAxMjAgWicgZmlsbD0nI2M5ODYzYycgc3Ryb2tlPScjOGE2ZjNlJyBzdHJva2Utd2lkdGg9JzInLz48cmVjdCB4PSc5MCcgeT0nNTgnIHdpZHRoPScxMicgaGVpZ2h0PSczNCcgcng9JzMnIGZpbGw9JyM4YTZmM2UnLz48cmVjdCB4PSc3MCcgeT0nMzgnIHdpZHRoPSc1MicgaGVpZ2h0PScyMicgcng9JzUnIGZpbGw9JyNlOGU0ZGEnIHN0cm9rZT0nI2E4OWM4Nicgc3Ryb2tlLXdpZHRoPScyJy8+PGNpcmNsZSBjeD0nMTUwJyBjeT0nNDYnIHI9JzUnIGZpbGw9JyNlOWE1NGEnLz48Y2lyY2xlIGN4PScxNDInIGN5PSc2NCcgcj0nMy41JyBmaWxsPScjZTlhNTRhJyBvcGFjaXR5PScwLjc1Jy8+PGNpcmNsZSBjeD0nMTU2JyBjeT0nNjYnIHI9JzMnIGZpbGw9JyNlOWE1NGEnIG9wYWNpdHk9JzAuNTUnLz48L3N2Zz4K">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxOTIgMTkyJz48cmVjdCB3aWR0aD0nMTkyJyBoZWlnaHQ9JzE5Micgcng9JzM2JyBmaWxsPScjMGMwZTExJy8+PHJlY3QgeD0nNTInIHk9JzEyMCcgd2lkdGg9Jzg4JyBoZWlnaHQ9JzE1JyByeD0nNCcgZmlsbD0nI2U5YTU0YScvPjxwYXRoIGQ9J002MCAxMjAgTDY5IDkyIEwxMjMgOTIgTDEzMiAxMjAgWicgZmlsbD0nI2M5ODYzYycgc3Ryb2tlPScjOGE2ZjNlJyBzdHJva2Utd2lkdGg9JzInLz48cmVjdCB4PSc5MCcgeT0nNTgnIHdpZHRoPScxMicgaGVpZ2h0PSczNCcgcng9JzMnIGZpbGw9JyM4YTZmM2UnLz48cmVjdCB4PSc3MCcgeT0nMzgnIHdpZHRoPSc1MicgaGVpZ2h0PScyMicgcng9JzUnIGZpbGw9JyNlOGU0ZGEnIHN0cm9rZT0nI2E4OWM4Nicgc3Ryb2tlLXdpZHRoPScyJy8+PGNpcmNsZSBjeD0nMTUwJyBjeT0nNDYnIHI9JzUnIGZpbGw9JyNlOWE1NGEnLz48Y2lyY2xlIGN4PScxNDInIGN5PSc2NCcgcj0nMy41JyBmaWxsPScjZTlhNTRhJyBvcGFjaXR5PScwLjc1Jy8+PGNpcmNsZSBjeD0nMTU2JyBjeT0nNjYnIHI9JzMnIGZpbGw9JyNlOWE1NGEnIG9wYWNpdHk9JzAuNTUnLz48L3N2Zz4K">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    background: #0c0e11; color: #e8e4da;
+    font-family: "Yu Gothic UI", "Hiragino Sans", "Meiryo", system-ui, sans-serif;
+    overscroll-behavior-y: contain; overflow-x: hidden;
+  }
+  #bg3d { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; }
+  #lampGlow { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(60% 45% at 62% 22%, rgba(255,190,110,.13) 0%, transparent 60%),
+               radial-gradient(120% 90% at 50% 15%, transparent 35%, rgba(4,5,7,.74) 100%); }
+  #app { position: relative; z-index: 1; max-width: 490px; margin: 0 auto; padding: 16px 14px 46px; min-height: 100%; }
+
+  h2.sec { font-size: 12.5px; color: #a89c86; letter-spacing: .14em; margin: 22px 2px 9px; display: flex; align-items: center; gap: 8px; }
+  h2.sec::before { content: ""; width: 20px; height: 2px; background: linear-gradient(90deg,#e9a54a,transparent); }
+  .note { font-size: 12px; color: #948a78; line-height: 1.85; margin: 2px 2px 8px; }
+
+  /* ===== 打刻スプラッシュ：真鍮プレートに焼き印 ===== */
+  #splash { position: fixed; inset: 0; z-index: 90; background: #0a0b0d; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: opacity .48s; }
+  #splash.off { opacity: 0; pointer-events: none; }
+  #splashCv { width: min(460px, 94vw); height: 230px; }
+  #splashSub { color: #8d8272; font-size: 12px; letter-spacing: .28em; opacity: 0; transition: 1s; margin-top: 8px; text-align: center; }
+  #splashSkip { margin-top: 8px; color: #4a443b; font-size: 10.5px; opacity: 0; transition: 1s; }
+
+  /* ===== ガラス板UI ===== */
+  .glass { background: linear-gradient(160deg, rgba(38,36,30,.72), rgba(22,21,18,.8));
+    border: 1px solid rgba(233,165,74,.22); border-radius: 16px; padding: 13px;
+    backdrop-filter: blur(8px); box-shadow: 0 10px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,160,.08); }
+
+  .wazachip { display: inline-block; background: rgba(233,165,74,.14); border: 1px solid rgba(233,165,74,.5); color: #f0c98a; font-weight: 900; font-size: 11px; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; letter-spacing: .06em; }
+
+  /* ===== ⚡ FORGE XPヘッダー ===== */
+  .xpheader { padding: 10px 13px; border-radius: 12px; border: 1px solid rgba(233,165,74,.35); background: rgba(233,165,74,.05); }
+  .xprow { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .xprow #xpLv { font-weight: 900; color: #f0c98a; font-size: 14.5px; letter-spacing: .3px; }
+  .xpsub { color: #c9a86a; font-size: 10.5px; white-space: nowrap; }
+  .xpbar { margin-top: 6px; height: 6px; border-radius: 4px; background: #17191c; overflow: hidden; }
+  .xpbar div { height: 100%; width: 0%; background: linear-gradient(90deg,#c9863c,#e9a54a); transition: width .6s; }
+
+  .metersrow { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .meterchip { flex: 1; min-width: 130px; text-align: center; padding: 8px 6px; border-radius: 10px; border: 1px solid #2c2822; background: #16140f; color: #a89c86; font-size: 11.5px; font-weight: 800; font: inherit; cursor: pointer; }
+  .meterchip.rustchip { border-color: rgba(196,110,54,.6); color: #ffb98a; background: rgba(150,74,32,.12); }
+  .meterchip.static { cursor: default; }
+
+  /* ===== 🔀DAILY／⚡復習カード ===== */
+  .dailycard { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 12px 14px; border-radius: 13px; border: 1.5px solid rgba(233,165,74,.7); background: linear-gradient(135deg, rgba(233,165,74,.16), rgba(233,165,74,.05)); cursor: pointer; font: inherit; width: 100%; color: inherit; text-align: left; }
+  .dailyt { font-size: 14px; font-weight: 900; color: #f0c98a; }
+  .dailys { font-size: 10.5px; color: #c9a86a; margin-top: 2px; }
+  .rqcard { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 12px 14px; border-radius: 13px; border: 1.5px solid rgba(233,165,74,.55); background: rgba(233,165,74,.07); cursor: pointer; font: inherit; width: 100%; color: inherit; text-align: left; }
+  .rqt { font-size: 14px; font-weight: 900; color: #ffd9a3; }
+  .rqs { font-size: 10.5px; color: #c9a86a; margin-top: 2px; }
+  .cardarrow { font-size: 18px; color: #f0c98a; }
+
+  /* ===== シャドーボード（ヒーロー兼マップ） ===== */
+  .board { position: relative; border-radius: 15px; overflow: hidden; padding: 14px;
+    background: linear-gradient(#3d3225,#2b2318); border: 1px solid #55452f; box-shadow: inset 0 0 44px rgba(0,0,0,.6); }
+  .boardgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .slot { position: relative; aspect-ratio: 1/1; border-radius: 12px; border: 2px dashed rgba(255,230,190,.22); background: rgba(0,0,0,.15); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .slot .peg { position: absolute; top: -5px; left: 50%; transform: translateX(-50%); width: 7px; height: 7px; border-radius: 50%; background: #191511; box-shadow: inset 0 1px 2px #000; }
+  .slot .toolwrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .slot .toolemoji { font-size: 30px; filter: drop-shadow(2px 4px 4px rgba(0,0,0,.6)); transition: filter .3s, opacity .3s; }
+  .slot .toolimg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; display: none; }
+  .slot.locked .toolemoji { filter: grayscale(1) brightness(.32); opacity: .6; }
+  .slot.now { border-color: rgba(233,165,74,.75); background: rgba(233,165,74,.08); animation: slotpulse 1.7s infinite; }
+  @keyframes slotpulse { 0%,100% { box-shadow: 0 0 0 0 rgba(233,165,74,.5); } 55% { box-shadow: 0 0 0 8px rgba(233,165,74,0); } }
+  .slot.rust1 .toolemoji, .slot.rust2 .toolemoji { filter: sepia(.6) saturate(2) hue-rotate(-18deg) brightness(.8); }
+  .slot.rust2::after { content: "🦠"; position: absolute; bottom: 2px; right: 4px; font-size: 12px; }
+  .slot .lbl { position: absolute; bottom: -18px; left: 0; right: 0; text-align: center; font-size: 9px; color: #a89c86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .boardcap { margin-top: 24px; text-align: center; font-size: 11px; color: #b9ac93; }
+  .boardhint { display: none; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(233,165,74,.12); border: 1px solid rgba(233,165,74,.4); font-size: 11.5px; color: #ffd9a3; text-align: center; }
+  .boardhint.show { display: block; }
+
+  .mapbros { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #3a332a; }
+  .mbTitle { font-size: 12px; color: #948a78; font-weight: 800; margin-bottom: 8px; }
+  .mapbroslink { display: block; padding: 10px 12px; margin-top: 7px; border-radius: 10px; border: 1px solid #2a2620; background: #14120e; color: #a89c86; font-size: 12.5px; text-decoration: none; }
+  .mapbroslink b { color: #f0c98a; }
+
+  /* ===== 🎰称号棚／🛂PASSPORT ===== */
+  .titleshelf { margin-top: 16px; }
+  .tsTitle { font-size: 12px; font-weight: 900; color: #f0c98a; margin-bottom: 8px; }
+  .tsRow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tsbadge { width: 64px; text-align: center; border: 1px solid #2a2620; border-radius: 10px; padding: 8px 4px; background: #14120e; opacity: .42; }
+  .tsbadge.got { opacity: 1; border-color: #e9a54a; background: rgba(233,165,74,.1); box-shadow: 0 0 10px rgba(233,165,74,.25); }
+  .tsbadge.extra { opacity: 1; border-color: rgba(233,165,74,.5); color: #f0c98a; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; }
+  .tsemoji { font-size: 20px; }
+  .tsname { margin-top: 3px; font-size: 9.5px; color: #a89c86; line-height: 1.3; }
+
+  .passport { margin-top: 16px; border: 1.5px solid rgba(233,165,74,.5); border-radius: 13px; padding: 11px 12px; background: rgba(233,165,74,.05); }
+  .pt { font-size: 12px; font-weight: 900; color: #f0c98a; margin-bottom: 8px; }
+  .pbadges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pbadge { flex: 1; min-width: 74px; text-align: center; border: 1px solid #2a2620; border-radius: 10px; padding: 7px 3px; background: #14120e; font-size: 10px; color: #a89c86; text-decoration: none; }
+  .pbemoji { font-size: 15px; line-height: 1; }
+  .pbname { margin-top: 3px; font-size: 10px; font-weight: 800; color: #c9bfae; }
+  .pbpct { margin-top: 2px; font-size: 11.5px; font-weight: 900; color: #f0c98a; }
+  .pbbar { margin-top: 4px; height: 4px; border-radius: 3px; background: #1c1a15; overflow: hidden; }
+  .pbbar div { height: 100%; background: linear-gradient(90deg,#c9863c,#e9a54a); }
+  .pbadge.lvbadge { border-color: rgba(233,165,74,.6); background: rgba(233,165,74,.1); }
+
+  /* ===== ボタン類 ===== */
+  .cta { display: block; width: 100%; margin-top: 14px; padding: 14px; border: none; border-radius: 13px; font: inherit; font-weight: 900; font-size: 15.5px; color: #241705; cursor: pointer;
+    background: linear-gradient(135deg,#e9a54a,#f0c98a); box-shadow: 0 0 18px rgba(233,165,74,.3); }
+  .cta.alt { color: #ffe9c4; border: 1.5px solid rgba(233,165,74,.6); background: linear-gradient(135deg, rgba(233,165,74,.22), rgba(233,165,74,.08)); box-shadow: none; }
+  .cta:disabled { opacity: .35; box-shadow: none; }
+  .resume { display: block; width: 100%; padding: 15px; border: 1px solid rgba(233,165,74,.6); border-radius: 14px; background: linear-gradient(135deg, rgba(233,165,74,.2), rgba(233,165,74,.06)); color: #ffe9c4; font: inherit; font-weight: 900; font-size: 15.5px; cursor: pointer; text-align: center; }
+  .resume small { display: block; font-weight: 600; font-size: 11.5px; color: #d8c8a8; margin-top: 3px; }
+
+  .home-logo { text-align: center; font-size: 27px; font-weight: 900; letter-spacing: 4px; color: #e9a54a; margin-top: 6px; text-shadow: 0 0 16px rgba(233,165,74,.6), 0 0 40px rgba(233,165,74,.2); }
+  .home-sub { text-align: center; font-size: 12.5px; color: #a89c86; margin: 6px 0 16px; }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin: 16px 0 6px; font-size: 12px; color: #8a8070; }
+  .prog-bar { flex: 1; height: 9px; border-radius: 5px; background: #17150f; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#c9863c,#e9a54a); border-radius: 5px; transition: width .6s; }
+
+  /* ===== 技一覧 ===== */
+  .wazarow { display: flex; align-items: center; gap: 11px; padding: 12px 13px; margin-top: 9px; border-radius: 13px; border: 1px solid #2a2620; background: #14120e; cursor: pointer; font: inherit; width: 100%; color: inherit; text-align: left; }
+  .wazarow.now { border-color: rgba(233,165,74,.7); box-shadow: 0 0 14px rgba(233,165,74,.15); }
+  .wazarow.lock { opacity: .4; cursor: default; }
+  .wazarow .wIco { font-size: 24px; width: 30px; text-align: center; flex: none; }
+  .wazarow .wMain { flex: 1; min-width: 0; }
+  .wazarow .wTitle { font-size: 13px; font-weight: 800; color: #eee4d3; }
+  .wazarow .wSub { font-size: 10.5px; color: #948a78; margin-top: 2px; }
+  .wazarow .wStat { font-size: 11px; font-weight: 800; color: #7ec48c; flex: none; }
+  .wazarow .wStat.rust1, .wazarow .wStat.rust2 { color: #ffb98a; }
+
+  .installhint { margin-top: 22px; text-align: center; font-size: 10.5px; color: #4a443b; }
+  .verline { margin-top: 6px; text-align: center; font-size: 10px; color: #332e26; }
+  .streak { margin-top: 14px; text-align: center; font-size: 12px; color: #e9a54a; }
+
+  /* ===== 技（レッスン）画面 ===== */
+  .lesson-top { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; font-size: 15px; font-weight: 800; color: #f2ead9; }
+  .backbtn { border: 1.5px solid #2a2620; background: #14120e; color: #f0c98a; font: inherit; font-size: 16px; width: 38px; height: 38px; border-radius: 11px; cursor: pointer; flex: none; }
+  .tag { background: rgba(233,165,74,.14); border: 1px solid rgba(233,165,74,.5); color: #f0c98a; padding: 3px 9px; border-radius: 7px; font-size: 12px; white-space: nowrap; }
+
+  .stepline { display: flex; gap: 6px; margin: 4px 2px 14px; }
+  .stepdot { flex: 1; height: 5px; border-radius: 3px; background: #221f1a; }
+  .stepdot.on { background: linear-gradient(90deg,#c9863c,#e9a54a); }
+
+  /* ===== SW風設定当てパネル ===== */
+  .swpanel { background: #f2f3f5; color: #222; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+  .swtitle { background: linear-gradient(#e8ebef,#d5dae1); padding: 9px 12px; font-size: 12.5px; font-weight: 800; color: #333; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #c2c9d2; }
+  .swgauge { margin-left: auto; font-size: 11px; font-weight: 900; color: #5b7fb9; }
+  .swsec { border-bottom: 1px solid #dfe3e9; }
+  .swsec .head { background: #e9edf2; padding: 6px 12px; font-size: 11.5px; font-weight: 800; color: #4b5563; }
+  .swrow { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 12px; }
+  .swico { width: 18px; text-align: center; color: #5b7fb9; font-weight: 900; flex: none; }
+  .swfield { flex: 1; background: #fff; border: 1px solid #b9c2cd; border-radius: 4px; padding: 7px 9px; color: #1e3f66; font-weight: 700; }
+  .swfield.q { background: #fff8dc; border: 2px dashed #e9a54a; color: #8a6100; cursor: pointer; text-align: center; }
+  .swfield.hit { background: #e8f7ec; border: 2px solid #1a8f3c; color: #14602a; }
+  .swfield.miss { background: #fdeceb; border: 2px solid #c0392b; color: #8f2318; animation: shake .4s; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 12px; }
+  .choices.why { padding: 0; flex-direction: column; }
+  .ch { padding: 11px 14px; border-radius: 12px; border: 1px solid #4a4335; background: #221f1a; color: #e8dcc5; font-weight: 800; font-size: 12.5px; cursor: pointer; text-align: left; font: inherit; }
+  .ch:active { transform: scale(.97); }
+  .verdict { margin: 0 12px 12px; border-radius: 12px; padding: 11px 13px; font-size: 12.5px; line-height: 1.85; }
+
+  .shotpanel { padding: 8px; margin-bottom: 10px; }
+  .shotpanel img { width: 100%; border-radius: 10px; display: block; }
+
+  /* ===== なぜ問答 ===== */
+  .whycard { border: 1.5px solid rgba(233,165,74,.5); border-radius: 15px; padding: 16px 15px; background: linear-gradient(160deg, rgba(233,165,74,.08), rgba(10,12,16,.2)); }
+  .whyhead { font-size: 11.5px; color: #f0c98a; font-weight: 800; letter-spacing: 1px; }
+  .whyq { font-size: 16.5px; font-weight: 800; color: #f2ead9; line-height: 1.7; margin-top: 8px; }
+  .expl { margin-top: 13px; padding: 12px 13px; border-left: 3px solid #7ec48c; border-radius: 7px; background: rgba(126,196,140,.08); font-size: 13.5px; color: #cbe6d3; line-height: 1.8; }
+  .expl.bad { border-left-color: #e47869; background: rgba(228,120,105,.08); color: #ffd9d0; }
+
+  /* ===== 自信ベット ===== */
+  .confbox { display: flex; gap: 10px; margin-top: 12px; }
+  .confchip { flex: 1; padding: 13px 6px; border-radius: 12px; font: inherit; font-weight: 900; font-size: 13.5px; cursor: pointer; border: 2px solid #3a332a; background: #14120e; color: #e8e4da; }
+  .confchip.sure { border-color: #e9a54a; color: #f0c98a; }
+  .confchip.fifty { border-color: #7fa8c9; color: #bfe0ee; }
+  .confnote { color: #ffb0a0; font-weight: 800; }
+
+  /* ===== 手順並べ替え ===== */
+  .ordlist { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .ordstep { display: flex; align-items: center; gap: 10px; padding: 12px 13px; border-radius: 12px; border: 1.5px solid #3a332a; background: #14120e; cursor: pointer; font: inherit; text-align: left; color: #e8e4da; font-size: 13px; line-height: 1.6; }
+  .ordstep .num { width: 26px; height: 26px; border-radius: 50%; background: #221f1a; border: 1.5px solid #4a4335; color: #948a78; font-weight: 900; font-size: 12.5px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .ordstep.numbered .num { background: #e9a54a; border-color: #e9a54a; color: #241705; }
+  .ordstep.numbered { border-color: rgba(233,165,74,.5); }
+  .ordstep.correctpos { border-color: #7ec48c; background: rgba(126,196,140,.08); }
+  .ordstep.wrongpos { border-color: #e47869; background: rgba(228,120,105,.08); }
+  .ordrow { display: flex; gap: 9px; margin-top: 14px; }
+  .ordrow .cta { margin-top: 0; }
+
+  /* ===== 実機ミッション ===== */
+  .hwcard { border: 1.5px solid rgba(233,165,74,.55); border-radius: 15px; padding: 16px 15px; background: linear-gradient(160deg, rgba(233,165,74,.09), rgba(10,12,16,.2)); }
+  .hwhead { font-size: 11.5px; color: #f0c98a; font-weight: 800; letter-spacing: 1px; }
+  .hwtask { font-size: 14.5px; font-weight: 700; color: #f2ead9; line-height: 1.8; margin-top: 8px; }
+  .hwsteps { margin-top: 12px; font-size: 12.5px; color: #c9bfae; line-height: 2; }
+  .hwsteps li { margin-left: 18px; }
+  .hwrow { display: flex; gap: 9px; margin-top: 14px; }
+  .hwrow .cta { margin-top: 0; }
+  .hwdone { text-align: center; color: #7ec48c; font-weight: 800; font-size: 13px; padding: 10px 0 0; }
+
+  /* ===== クリア画面 ===== */
+  .center { text-align: center; }
+  .stamp { display: inline-block; margin-top: 30px; padding: 22px 20px; border: 3.5px solid #e9a54a; border-radius: 50%; color: #f0c98a; font-weight: 900; font-size: 34px; transform: rotate(-9deg);
+    text-shadow: 0 0 14px rgba(233,165,74,.8); box-shadow: 0 0 26px rgba(233,165,74,.35), inset 0 0 16px rgba(233,165,74,.15); animation: stampin .45s cubic-bezier(.2,2.2,.4,1); }
+  @keyframes stampin { 0% { transform: rotate(-9deg) scale(2.2); opacity: 0; } 100% { transform: rotate(-9deg) scale(1); opacity: 1; } }
+  .clearmsg { margin-top: 16px; font-size: 14.5px; color: #c9bfae; line-height: 1.9; }
+  .teachbox { margin-top: 16px; padding: 13px 14px; border-radius: 13px; border: 1px solid rgba(233,165,74,.4); background: rgba(233,165,74,.05); text-align: left; }
+  .teachlabel { font-size: 12.5px; color: #ffd9a3; font-weight: 800; margin-bottom: 8px; }
+  .teachbox textarea { width: 100%; min-height: 58px; border-radius: 10px; border: 1px solid #3a332a; background: #0e0d0a; color: #e8e4da; font: inherit; font-size: 13.5px; padding: 8px 10px; resize: vertical; }
+  .teachbtnrow { display: flex; gap: 8px; margin-top: 10px; }
+  .teachdone { text-align: center; color: #8fd8a4; font-weight: 800; font-size: 13px; padding: 6px 0; }
+
+  /* ===== モーダル共通 ===== */
+  #teachModal, #gachaModal, #askModal { display: none; position: fixed; inset: 0; z-index: 65; background: rgba(6,7,9,.88); align-items: center; justify-content: center; padding: 14px; }
+  #teachModal.show, #gachaModal.show { display: flex; }
+  .tm-sheet, .gm-sheet { position: relative; width: min(520px, 100%); max-height: 82vh; overflow-y: auto; background: #16140f; border: 1px solid #2c2822; border-radius: 16px; padding: 16px 14px; }
+  #tmClose, .ask-close2 { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #3a332a; background: #201d17; color: #cfc4b0; font-size: 15px; }
+  .tm-title { font-weight: 900; font-size: 15px; color: #ffd9a3; margin: 2px 40px 12px 2px; }
+  .tm-item { padding: 10px 0; border-top: 1px solid #241f18; font-size: 13px; color: #c9bfae; line-height: 1.7; }
+  .tm-item:first-child { border-top: none; }
+  .tm-item b { color: #f0c98a; }
+  .tm-empty { color: #6b6255; font-size: 12.5px; text-align: center; padding: 20px 0; }
+
+  #gachaModal .gm-sheet { width: min(360px, 100%); padding: 30px 20px; overflow: hidden; text-align: center; }
+  #gachaFx { position: absolute; inset: 0; pointer-events: none; }
+  .gm-body { position: relative; z-index: 2; }
+  .gm-roll { font-size: 46px; animation: gmspin .15s linear infinite; }
+  @keyframes gmspin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  .gm-emoji { font-size: 44px; }
+  .gm-grade { margin-top: 8px; font-size: 14px; font-weight: 900; letter-spacing: 2px; }
+  .gm-grade.normal { color: #e9a54a; }
+  .gm-grade.rare { color: #dfe6ee; text-shadow: 0 0 10px rgba(220,230,240,.6); }
+  .gm-grade.super { color: #ffd76e; text-shadow: 0 0 14px rgba(255,200,80,.85); }
+  .gm-title { margin-top: 6px; font-size: 16px; font-weight: 900; color: #ffe9c4; }
+
+  /* ===== 🙋相棒に質問 ===== */
+  .askbtn { position: fixed; right: 14px; bottom: 14px; z-index: 30; border: none; border-radius: 999px; padding: 13px 18px; font-weight: 900; font-size: 13.5px; background: linear-gradient(135deg,#4fd1ff,#7ef0c9); color: #06222e; box-shadow: 0 4px 20px #4fd1ff66; cursor: pointer; }
+  #askModal { align-items: flex-end; }
+  .ask-sheet { position: relative; width: min(520px,100%); background: #16140f; border: 1px solid #2b2620; border-radius: 20px 20px 0 0; padding: 16px 16px 22px; }
+  .ask-title { font-weight: 900; font-size: 15px; color: #bfe8ff; margin-bottom: 4px; }
+  .ask-sub { font-size: 11px; color: #918879; margin-bottom: 10px; line-height: 1.7; }
+  .qchips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .qc { padding: 10px 13px; border-radius: 999px; border: 1px solid #37424f; background: #1d2530; color: #dfe7f0; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+  .qc.on { border-color: #4fd1ff; background: #12293a; color: #bfe8ff; }
+  #askFree { width: 100%; min-height: 56px; background: #10151c; color: #e2e7ee; border: 1px solid #2e3947; border-radius: 12px; padding: 10px; font-size: 13px; line-height: 1.7; }
+  .ask-preview { margin-top: 10px; background: #10151c; border: 1px dashed #35404d; border-radius: 12px; padding: 10px; font-size: 11.5px; color: #9fb2c2; line-height: 1.8; max-height: 110px; overflow: auto; white-space: pre-wrap; }
+  .ask-send { width: 100%; margin-top: 12px; padding: 14px; border: none; border-radius: 14px; font-weight: 900; font-size: 14px; background: #4fd1ff; color: #06222e; cursor: pointer; box-shadow: 0 0 18px #4fd1ff55; }
+  .ask-log { font-size: 10.5px; color: #6f7a86; margin-top: 8px; text-align: center; }
+  .ask-close { position: absolute; right: 14px; top: 10px; background: none; border: none; color: #8a93a0; font-size: 20px; cursor: pointer; }
+
+  /* ===== 復習・DAILY・再塗装 共通クイズカード ===== */
+  .drillcard { border: 1.5px solid rgba(233,165,74,.5); border-radius: 16px; padding: 17px 15px; background: linear-gradient(160deg, rgba(233,165,74,.08), rgba(10,12,16,.2)); }
+  .drillhead { font-size: 11.5px; color: #f0c98a; font-weight: 800; letter-spacing: 1px; }
+  .drillq { font-size: 16px; font-weight: 800; color: #f2ead9; line-height: 1.75; margin-top: 9px; }
+  .opt { display: block; width: 100%; margin-top: 10px; padding: 14px 15px; border-radius: 13px; border: 1.5px solid #2a2620; background: #14120e; color: #e8e4da; font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; cursor: pointer; }
+  .opt.correct { border-color: #7ec48c; color: #dcffE7; background: rgba(126,196,140,.1); box-shadow: 0 0 14px rgba(126,196,140,.25); }
+  .opt.wrong { border-color: #e47869; color: #ffd9d0; background: rgba(228,120,105,.08); }
+  .opt.dim { opacity: .45; }
+  .srcbadge { display: inline-block; margin-bottom: 8px; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(233,165,74,.14); border: 1px solid rgba(233,165,74,.5); color: #ffd9a3; }
+  .bossscore { margin-top: 26px; font-size: 40px; font-weight: 900; color: #f2ead9; text-shadow: 0 0 18px rgba(233,165,74,.6); }
+
+  .installhint2 { text-align: center; }
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <canvas id="splashCv"></canvas>
+  <div id="splashSub">仕事の技を、体に焼き付ける。</div>
+  <div id="splashSkip">タップでスキップ</div>
+</div>
+
+<div id="bg3d"></div>
+<div id="lampGlow"></div>
+
+<div id="app">
+
+  <!-- ============ ホーム ============ -->
+  <section id="viewHome" style="display:block">
+    <div class="home-logo">WAZA <span style="color:#e8e4da">FORGE</span></div>
+    <div class="home-sub">仕事の技道場 ── 実務画面で、暗黙知を体に焼き付ける</div>
+
+    <div class="xpheader">
+      <div class="xprow"><span id="xpLv">⚡FORGE Lv.1</span><span class="xpsub" id="xpSub">経験値 0/120</span></div>
+      <div class="xpbar"><div id="xpBarFill"></div></div>
+    </div>
+    <div class="metersrow">
+      <button class="meterchip rustchip" id="btnRustSummary" style="display:none">🦠 錆びかけ 0件</button>
+      <div class="meterchip static" id="confMeter">🎯 自信の精度 計測中</div>
+    </div>
+
+    <button class="dailycard" id="btnDaily" style="display:none">
+      <div><div class="dailyt" id="dailyTitle">🔥 FORGE DAILY ── 家族ミックス5問</div><div class="dailys">複数アプリの問題を混ぜて解く（記憶が定着しやすい）</div></div>
+      <div class="cardarrow">→</div>
+    </button>
+
+    <button class="rqcard" id="btnRQ" style="display:none">
+      <div><div class="rqt" id="rqTitle">⚡ 今日の復習 0問</div><div class="rqs">忘れかけた頃に再登場（2分）</div></div>
+      <div class="cardarrow">→</div>
+    </button>
+
+    <h2 class="sec">親方の作業場 ── シャドーボード</h2>
+    <div class="note">技を1つ習得するたび、<br>壁に工具が掛かる。<br>タップで技へジャンプ。</div>
+    <div class="glass" style="padding:12px">
+      <div class="board">
+        <div class="boardgrid" id="boardGrid"></div>
+        <div class="boardcap" id="boardCap">習得 0 / 12</div>
+      </div>
+      <div class="boardhint" id="boardHint"></div>
+      <div class="mapbros">
+        <div class="mbTitle">他の道場（兄弟アプリ）</div>
+        <a class="mapbroslink" href="https://pasarinobuhito0409-droid.github.io/arc-forge/" target="_blank" rel="noopener"><b>ARC FORGE</b> ── 溶接×設計</a>
+        <a class="mapbroslink" href="https://pasarinobuhito0409-droid.github.io/force-forge/" target="_blank" rel="noopener"><b>FORCE FORGE</b> ── 力学×CAE</a>
+        <a class="mapbroslink" href="https://pasarinobuhito0409-droid.github.io/volt-forge/" target="_blank" rel="noopener"><b>VOLT FORGE</b> ── 電気設計</a>
+        <a class="mapbroslink" href="https://pasarinobuhito0409-droid.github.io/bend-forge/" target="_blank" rel="noopener"><b>BEND FORGE</b> ── 板金設計</a>
+        <a class="mapbroslink" href="https://pasarinobuhito0409-droid.github.io/gear-forge/" target="_blank" rel="noopener"><b>GEAR FORGE</b> ── 機械設計</a>
+        <a class="mapbroslink" href="https://pasarinobuhito0409-droid.github.io/coat-forge/" target="_blank" rel="noopener"><b>COAT FORGE</b> ── 塗装</a>
+        <a class="mapbroslink" href="https://pasarinobuhito0409-droid.github.io/sketch-forge/" target="_blank" rel="noopener"><b>SKETCH FORGE</b> ── スケッチ</a>
+      </div>
+    </div>
+
+    <div class="titleshelf">
+      <div class="tsTitle">🎰 称号棚</div>
+      <div class="tsRow" id="titleShelf"></div>
+    </div>
+
+    <div class="passport">
+      <div class="pt">🛂 FORGE PASSPORT ── 兄弟アプリの進捗が1画面に</div>
+      <div class="pbadges" id="passportBadges">
+        <div class="pbadge lvbadge" id="pbLv"><div class="pbemoji">⚡</div><div class="pbname">Lv</div><div class="pbpct" id="passportLv">Lv.1</div></div>
+      </div>
+    </div>
+
+    <button class="resume" id="btnResume"></button>
+    <div class="prog-row"><span id="progText"></span><div class="prog-bar"><div class="prog-fill" id="progFill"></div></div><span>クリア</span></div>
+
+    <h2 class="sec">技の一覧</h2>
+    <div id="wazaList"></div>
+
+    <button class="cta alt" id="btnTeachNote">🎓 俺の言葉ノート</button>
+    <div class="streak" id="streakLine"></div>
+    <div class="installhint">スマホ：ブラウザの共有メニュー →「ホーム画面に追加」でアプリになる</div>
+    <div class="verline">WAZA FORGE v1.0 ─ FORGE家族8号機</div>
+  </section>
+
+  <!-- ============ 技（レッスン）画面 ============ -->
+  <section id="viewWaza" style="display:none">
+    <button class="askbtn" id="askBtn">🙋 相棒に質問</button>
+    <div class="lesson-top">
+      <button class="backbtn" id="btnBackWaza">←</button>
+      <span class="tag" id="wzTag"></span><span id="wzTitle"></span>
+    </div>
+    <div class="stepline" id="wzSteps"></div>
+
+    <!-- shot + intro -->
+    <div id="phIntro" style="display:none">
+      <div class="note" id="wzIntro"></div>
+      <div class="glass shotpanel" id="shotWrap" style="display:none">
+        <img id="wzShot" alt="実務画面">
+        <div class="note" style="margin:6px 2px 0;font-size:11px">↑ この画面の設定を、下で再現できるか？</div>
+      </div>
+      <div class="note"><b>黄色い「？」をタップ</b>して正しい設定を当てろ。</div>
+    </div>
+
+    <!-- 設定当て -->
+    <div id="phSetq" style="display:none">
+      <div class="wazachip" id="setqChip"></div>
+      <div class="swpanel" id="setqPanel"></div>
+      <button class="cta" id="btnSetqNext" style="display:none">次へ：なぜ問答 →</button>
+    </div>
+
+    <!-- なぜ問答 -->
+    <div id="phWhy" style="display:none">
+      <div class="whycard">
+        <div class="whyhead" id="whyHead"></div>
+        <div class="whyq" id="whyQ"></div>
+        <div class="choices why" id="whyOpts"></div>
+        <div class="expl" id="whyExp" style="display:none"></div>
+      </div>
+      <button class="cta" id="btnWhyRetry" style="display:none">もう一度 ↺</button>
+      <button class="cta" id="btnWhyNext" style="display:none">次へ →</button>
+    </div>
+
+    <!-- 手順並べ替え -->
+    <div id="phOrd" style="display:none">
+      <div class="whycard">
+        <div class="whyhead">手順並べ替え</div>
+        <div class="whyq" id="ordTitle"></div>
+        <div class="note">タップした順に番号がつく。<br>正しい作業手順に並べろ。</div>
+        <div class="ordlist" id="ordList"></div>
+        <div class="ordrow">
+          <button class="cta alt" id="btnOrdReset" style="flex:1">リセット</button>
+          <button class="cta" id="btnOrdJudge" style="flex:1" disabled>判定 →</button>
+        </div>
+        <div class="expl" id="ordExp" style="display:none"></div>
+      </div>
+      <button class="cta" id="btnOrdRetry" style="display:none">もう一度 ↺</button>
+      <button class="cta" id="btnOrdNext" style="display:none">次へ：実機ミッション →</button>
+    </div>
+
+    <!-- 実機ミッション -->
+    <div id="phHw" style="display:none">
+      <div class="hwcard">
+        <div class="hwhead">🔧 実機ミッション（任意）</div>
+        <div class="hwtask" id="hwTask"></div>
+        <ul class="hwsteps" id="hwSteps"></ul>
+        <div id="hwDoneMsg" class="hwdone" style="display:none">✓ 完了！ +5XP</div>
+        <div class="hwrow" id="hwBtnRow">
+          <button class="cta alt" id="btnHwLater" style="flex:1">あとで</button>
+          <button class="cta" id="btnHwDone" style="flex:1">✓ できた</button>
+        </div>
+      </div>
+      <button class="cta" id="btnHwNext">次へ：技クリアへ →</button>
+    </div>
+
+    <!-- クリア -->
+    <div id="phClear" class="center" style="display:none">
+      <div class="stamp" id="clearStamp"></div>
+      <div class="clearmsg" id="clearMsg"></div>
+      <div class="teachbox" id="clTeachBox">
+        <div class="teachlabel">🎓 明日入る新人に、今日のことを1〜2行で説明して</div>
+        <textarea id="clTeachInput" maxlength="200" placeholder="例：ガイドカーブは実エッジを選ぶ。描き直すとズレて死ぬ。"></textarea>
+        <div class="teachbtnrow">
+          <button class="cta alt" id="clTeachLater" style="flex:1;margin-top:0">あとで</button>
+          <button class="cta" id="clTeachSend" style="flex:1;margin-top:0">送信</button>
+        </div>
+      </div>
+      <button class="cta" id="btnGoHome">シャドーボードへもどる</button>
+    </div>
+  </section>
+
+  <!-- ============ 復習キュー ============ -->
+  <section id="viewReview" style="display:none">
+    <div class="lesson-top">
+      <button class="backbtn" id="btnBackRQ">←</button>
+      <span class="tag">⚡ REVIEW</span><span>今日の復習</span>
+    </div>
+    <div id="reviewPlay">
+      <div class="drillcard">
+        <div class="drillhead" id="rqProgress"></div>
+        <div class="drillq" id="rqText"></div>
+      </div>
+      <div id="rqOpts"></div>
+      <div class="expl" id="rqExp" style="display:none"></div>
+      <button class="cta" id="btnRQNext" style="display:none">つぎ →</button>
+    </div>
+    <div id="reviewResult" class="center" style="display:none">
+      <div class="bossscore" id="rqResultScore"></div>
+      <div class="clearmsg">🔥 忘れかけた記憶をしっかり固定した</div>
+      <button class="cta" id="btnRQHome">シャドーボードへもどる</button>
+    </div>
+  </section>
+
+  <!-- ============ 🔀 FORGE DAILY ============ -->
+  <section id="viewDaily" style="display:none">
+    <div class="lesson-top">
+      <button class="backbtn" id="btnBackDaily">←</button>
+      <span class="tag">🔀 DAILY</span><span>FORGE DAILY 家族ミックス</span>
+    </div>
+    <div id="dailyPlay">
+      <div class="drillcard">
+        <div class="drillhead" id="dyProgress"></div>
+        <div class="srcchip" id="dySrcChip"></div>
+        <div class="drillq" id="dyText"></div>
+      </div>
+      <div id="dyOpts"></div>
+      <div class="expl" id="dyExp" style="display:none"></div>
+      <button class="cta" id="btnDailyNext" style="display:none">つぎ →</button>
+    </div>
+    <div id="dailyResult" class="center" style="display:none">
+      <div class="bossscore" id="dyResultScore"></div>
+      <div class="clearmsg">🔥 家族みんなの記憶を横断で固定した</div>
+      <button class="cta" id="btnDailyHome">シャドーボードへもどる</button>
+    </div>
+  </section>
+
+  <!-- ============ 🦠 再塗装（サビ落とし） ============ -->
+  <section id="viewRepaint" style="display:none">
+    <div class="lesson-top">
+      <button class="backbtn" id="btnBackRP">←</button>
+      <span class="tag">🦠 REPAINT</span><span id="rpTitleTop">再塗装</span>
+    </div>
+    <div id="repaintPlay">
+      <div class="drillcard">
+        <div class="drillhead" id="rpProgress"></div>
+        <div class="drillq" id="rpText"></div>
+      </div>
+      <div id="rpOpts"></div>
+      <div class="expl" id="rpExp" style="display:none"></div>
+      <button class="cta" id="btnRPNext" style="display:none">つぎ →</button>
+    </div>
+    <div id="repaintResult" class="center" style="display:none">
+      <div class="bossscore" id="rpResultScore"></div>
+      <div class="clearmsg">🔧 サビ落とし完了！ツヤが戻った</div>
+      <button class="cta" id="btnRPHome">シャドーボードへもどる</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- 🎓 俺の言葉ノートモーダル -->
+<div id="teachModal">
+  <div class="tm-sheet">
+    <button id="tmClose" aria-label="閉じる">✕</button>
+    <div class="tm-title">🎓 俺の言葉ノート</div>
+    <div id="tmList"></div>
+  </div>
+</div>
+
+<!-- 🎰 ご褒美ガチャモーダル -->
+<div id="gachaModal">
+  <div class="gm-sheet">
+    <canvas id="gachaFx"></canvas>
+    <div class="gm-body">
+      <div class="gm-roll" id="gachaRoll">🔨</div>
+      <div class="gm-result" id="gachaResultBox" style="display:none">
+        <div class="gm-emoji" id="gachaEmoji"></div>
+        <div class="gm-grade" id="gachaGradeLine"></div>
+        <div class="gm-title" id="gachaTitleLine"></div>
+        <button class="cta" id="btnGachaClose" style="margin-top:16px">閉じる</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🙋 相棒に質問モーダル -->
+<div id="askModal">
+  <div class="ask-sheet">
+    <button class="ask-close" id="askClose">✕</button>
+    <div class="ask-title">🙋 相棒（Claude）に質問</div>
+    <div class="ask-sub" id="askCtxLine">いま見ている技の情報は自動で伝わる</div>
+    <div class="qchips">
+      <button class="qc" data-q="この設定の意味がイメージできない">🌀 イメージがわかない</button>
+      <button class="qc" data-q="これを他の実務場面でどう使うのか知りたい">🏭 他の場面でどう使う？</button>
+      <button class="qc" data-q="もっと身近な例で説明してほしい">🍎 身近な例で</button>
+      <button class="qc" data-q="手順をもう一歩ずつ教えてほしい">👣 手順を一歩ずつ</button>
+    </div>
+    <textarea id="askFree" placeholder="自由に書いてもOK（例: ガイドカーブって何に使う？）"></textarea>
+    <div class="ask-preview" id="askPreview"></div>
+    <button class="ask-send" id="askSend">⚡ 相棒に質問（即答） →</button>
+    <div class="ask-log">📓 質問は自動でノートに残る（相棒の教科書改善ネタ）<br>
+      <a id="askNow" href="#" style="color:#7fc6e8">📮 GitHubポストで送る（ログイン済みの人向け）</a></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+/* ================================================================
+   WAZA FORGE v1.0 ── 仕事の技道場（FORGE家族8号機）
+   演出（打刻・作業台3D・ガラスUI・SW風パネル・シャドーボード）は
+   MOCK_WAZA.html（三輪さん◎承認）を本編品質へ移植。
+   v2標準装備（XP／サビ／自信ベット／DAILY／教える／ガチャ／PASSPORT／🙋）は
+   forge-standard/FORGE_V2.md準拠・coat-forge/index.htmlを参照実装とした。
+================================================================ */
+
+/* ---------------- 技データ（DESIGN.md §4 のまま実装） ---------------- */
+const WAZAS = [
+  {
+    id: "w001", tool: "⚔", toolName: "スイープの技",
+    title: "溝を掘る道具 ── カット-スイープ", src: "SW-001",
+    shot: "assets/waza001.png", swtitle: "カット - スイープ",
+    intro: "実務で出た本物の画面。<br>設定の意味を体に入れる。",
+    setq: { fields: [
+      { label: "スケッチ輪郭", ico: "◉", value: "断面の形（例:スケッチ7）" },
+      { label: "パス", ico: "〰", value: "通り道のスケッチ（例:スケッチ9）" },
+      { label: "ガイドカーブ", ico: "☝", value: null, q: { choices: ["モデルの実エッジ", "新しいスケッチ", "原点"], ans: 0,
+        why: "実エッジ参照なら<br>親の形が変わっても<b>自動追従</b>。<br>描き直しはズレのもと。" } },
+      { label: "終了点の正接", ico: "↦", value: null, q: { choices: ["パス正接", "なし", "垂直"], ans: 0,
+        why: "出口の向きがパスと揃い<br>継ぎ目が<b>なめらか</b>になる。" } }
+    ] },
+    whyq: [
+      { q: "ガイドカーブに実エッジを選ぶ一番の理由は？", opts: ["親の変更に自動で追従するから", "描くのが速いから", "見た目がきれいだから"], ans: 0,
+        exp: "スケッチでなぞり直すと<br>元形状が変わった時に<b>ズレて死ぬ</b>。<br>実エッジ＝生きた参照。<br>「描くな、参照しろ」が親方の教え。" },
+      { q: "断面が真円の溝なら最速の設定は？", opts: ["円形の輪郭＋径の数値", "円をスケッチして輪郭に", "ソリッド輪郭"], ans: 0,
+        exp: "円形の輪郭オプションなら<br><b>断面スケッチ自体が不要</b>。<br>径の数字1つで済む＝手数が減る。" },
+      { q: "「スムーズ面のマージ」をONにする効きめは？", opts: ["面が分割されず後工程が楽", "計算が速くなる", "色が均一になる"], ans: 0,
+        exp: "面がつながって1枚になる。<br>後のフィレットや面選択で<br><b>選ぶ面の数が減る</b>＝事故も減る。" }
+    ],
+    ordq: { title: "スイープカットの段取り",
+      steps: ["①断面（輪郭）のスケッチを描く", "②通り道（パス）のスケッチを描く", "③カット-スイープを起動して輪郭とパスを選ぶ", "④ガイドカーブに実エッジを追加する", "⑤終了点をパス正接にして確定"],
+      exp: "輪郭とパスが先。<br>ガイドと正接は<b>仕上げの味付け</b>。" },
+    hw: { task: "手元の練習部品で、<br>断面スケッチ＋パスで<br>溝を1本掘れ。<br><br>ガイドカーブに<br>実エッジを1本使うこと。",
+      steps: ["断面を小さめに描く", "パスは端面から端面へ", "ガイドに長手のエッジを選ぶ", "終了点をパス正接に"] }
+  },
+  {
+    id: "w002", tool: "🧲", toolName: "参照の技",
+    title: "描くな、参照しろ ── 参照の設計", src: "SW-002",
+    shot: null, swtitle: "スケッチ拘束",
+    intro: "実務の失敗パターンから学ぶ。<br>参照の強さを体に入れる。",
+    setq: { fields: [
+      { label: "既存の穴と同心の円を描く", ico: "◎", value: null, q: { choices: ["エッジを選んで同心円拘束", "座標を数字で合わせる", "目で見て重ねる"], ans: 0,
+        why: "数字合わせは親が動くと<b>置き去り</b>。<br>拘束参照なら一生ついていく。" } },
+      { label: "板の縁から10mmの線", ico: "📏", value: null, q: { choices: ["エッジをオフセット10", "線を描いて寸法10", "だいたいの位置に線"], ans: 0,
+        why: "オフセットは<b>縁が動けば一緒に動く</b>。<br>寸法10は縁との関係が切れたら迷子。" } }
+    ] },
+    whyq: [
+      { q: "参照設計の最大の敵は？", opts: ["参照先を消す・作り直すこと", "参照が多すぎること", "色分けしないこと"], ans: 0,
+        exp: "親を消すと子が全滅（エラーの木）。<br>親の編集はOK、<b>削除・置換は大工事</b>。<br>だから土台のスケッチほど丁寧に。" },
+      { q: "エッジ参照とスケッチなぞり直し、変更に強いのは？", opts: ["エッジ参照", "なぞり直し", "同じ"], ans: 0,
+        exp: "なぞり直しは描いた瞬間の形の<b>コピー</b>。<br>参照は生きた紐づけ。<br>設計変更が来るのが実務の日常。" }
+    ],
+    ordq: { title: "変更に強いモデルの作り順",
+      steps: ["①土台の形（親）を確定する", "②基準面・基準エッジを決める", "③子の形は親を参照して作る", "④参照できない寸法だけ数字で入れる"],
+      exp: "親→子の一方通行。<br>逆流（子を親が参照）は循環エラーの巣。" },
+    hw: { task: "最近作った部品を1つ開き、<br>数字合わせで置いた形を<br>1ヶ所、<br><br>参照（同心・オフセット・一致）に<br>置き換えろ。",
+      steps: ["数字寸法を1つ消す", "代わりに拘束/オフセットを付ける", "親を動かして追従を確認"] }
+  },
+  {
+    id: "w003", tool: "🔩", toolName: "終端宣言の技",
+    title: "押し出しの終端 ── どこまで掘るか宣言", src: "SW-003",
+    shot: null, swtitle: "カット - 押し出し",
+    intro: "終端条件は意図の宣言。<br>数字と条件の使い分けを覚える。",
+    setq: { fields: [
+      { label: "貫通させたい穴の終端", ico: "⬇", value: null, q: { choices: ["全貫通", "ブラインド(深さ数値)", "次サーフェスまで"], ans: 0,
+        why: "板厚が変わっても<b>必ず抜ける</b>。<br>数値指定は板厚変更で貫通しなくなる事故。" } },
+      { label: "途中の面までのザグリ", ico: "⬍", value: null, q: { choices: ["次サーフェスまで", "全貫通", "オフセット開始"], ans: 0,
+        why: "面までと宣言すれば<br>その面が動いても<b>追従</b>する。" } }
+    ] },
+    whyq: [
+      { q: "「全貫通」を選ぶ本当の意味は？", opts: ["幾何条件の宣言（板厚が変わっても抜く）", "一番深い数値の代わり", "計算を速くする"], ans: 0,
+        exp: "終端条件は数字でなく<b>意図の宣言</b>。<br>『抜く』と宣言すれば<br>設計変更しても意図が守られる。" },
+      { q: "深さ10mmのポケット、終端は？", opts: ["ブラインド10mm", "全貫通", "次サーフェスまで"], ans: 0,
+        exp: "寸法が図面要求なら<b>数値＝正しい宣言</b>。<br>条件と数値の使い分け——<br>要求が『深さ』なら数値、『抜け』なら条件。" }
+    ],
+    ordq: { title: "穴あけカットの考え順",
+      steps: ["①この穴の目的を言う（逃げ/締結/軽量化）", "②終端の意図を決める（抜く/深さ/面まで）", "③スケッチは位置の参照を張る", "④カットして意図どおり動くか親を揺らして確認"],
+      exp: "目的→意図→参照→検証。<br>数字は最後。" },
+    hw: { task: "既存部品の穴を1つ選び、<br>終端条件が意図<br>（抜く/深さ/面まで）と<br>合っているか点検。<br><br>合ってなければ直せ。",
+      steps: ["フィーチャー編集で終端を見る", "意図を口で言う", "ズレてたら条件を変更"] }
+  },
+  {
+    id: "w004", tool: "🛡", toolName: "仕上げ順の技",
+    title: "フィレットは最後の仕上げ ── 順番の技", src: "SW-004",
+    shot: null, swtitle: "フィレット",
+    intro: "フィーチャーツリーは作り方の物語。<br>順番の意味を体に入れる。",
+    setq: { fields: [
+      { label: "大R(R10)と小R(R2)が混在", ico: "🌀", value: null, q: { choices: ["大Rを先・小Rを後", "小Rを先", "順不同"], ans: 0,
+        why: "先に小Rを付けると<br>大Rが小Rの面を巻き込んで<b>破綻</b>しやすい。<br>大きい山から削るのが基本。" } },
+      { label: "フィレットを入れるタイミング", ico: "⏱", value: null, q: { choices: ["形が固まった最後", "スケッチ段階で全部", "最初に角へ"], ans: 0,
+        why: "早すぎるRは後の編集で<b>参照が壊れる</b>。<br>Rは化粧——土台が済んでから。" } }
+    ] },
+    whyq: [
+      { q: "フィーチャーの順番を後から入れ替えられるのはなぜ大事？", opts: ["設計の意図を並び順で表現し直せるから", "計算が速くなるから", "見た目が整うから"], ans: 0,
+        exp: "ツリーは<b>作り方の物語</b>。<br>順番を直せる＝物語を編集できる。<br>破綻したら順番を疑うのが親方の勘。" },
+      { q: "ミラーとフィレット、先にやるのは？", opts: ["場合による（対称なRならフィレット→ミラーが楽）", "必ずミラー", "必ずフィレット"], ans: 0,
+        exp: "対称にRが要るなら<br>先にRを付けてミラーすれば<b>半分の手間</b>。<br>非対称Rなら後。意図で決める。" }
+    ],
+    ordq: { title: "壊れないツリーの育て方",
+      steps: ["①土台ソリッドを作る", "②大きな形の追加/カット", "③穴・溝など機能形状", "④最後にフィレット・面取り"],
+      exp: "上流ほど動かさない土台、<br>下流ほど化粧。<br>編集は下流から触るとローリスク。" },
+    hw: { task: "フィレットだらけの<br>既存部品で、<br>Rを一時抑制して<br>土台の形だけにしてみろ。<br><br>ツリーの物語が見えるはず。",
+      steps: ["フィレットを複数選択", "抑制で非表示化", "土台を眺めて解除"] }
+  }
+];
+
+/* ---------------- 共通ヘルパー ---------------- */
+const $ = (id) => document.getElementById(id);
+function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+function escapeHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function shuffleArr(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function readJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    const obj = JSON.parse(raw);
+    return (obj !== null && typeof obj === "object") ? obj : fallback;
+  } catch (e) { return fallback; }
+}
+function writeJSON(key, obj) { try { localStorage.setItem(key, JSON.stringify(obj)); } catch (e) {} }
+
+/* ---------------- 進捗（waza-forge-v1） ---------------- */
+const STORE_KEY = "waza-forge-v1";
+let progress = Object.assign({ done: {}, streak: { week: "", n: 0 }, broken: 0 }, readJSON(STORE_KEY, {}));
+function saveProgress() { writeJSON(STORE_KEY, progress); }
+function isoWeek(d) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const day = (t.getUTCDay() + 6) % 7;
+  t.setUTCDate(t.getUTCDate() - day + 3);
+  const firstThu = new Date(Date.UTC(t.getUTCFullYear(), 0, 4));
+  const fday = (firstThu.getUTCDay() + 6) % 7;
+  firstThu.setUTCDate(firstThu.getUTCDate() - fday + 3);
+  return t.getUTCFullYear() + "-W" + String(1 + Math.round((t - firstThu) / 6048e5)).padStart(2, "0");
+}
+function nextWeekOf(wkStr) {
+  const m = wkStr.match(/(\d+)-W(\d+)/);
+  if (!m) return "";
+  const d = new Date(Date.UTC(+m[1], 0, 4));
+  d.setUTCDate(d.getUTCDate() + (+m[2]) * 7);
+  return isoWeek(d);
+}
+function bumpStreak() {
+  const wk = isoWeek(new Date());
+  const s = progress.streak;
+  if (s.week === wk) return;
+  s.n = (s.week && nextWeekOf(s.week) === wk) ? s.n + 1 : 1;
+  s.week = wk;
+}
+
+/* ---------------- 実機ミッション達成（waza-forge-hw-v1） ---------------- */
+const HW_KEY = "waza-forge-hw-v1";
+let hwDone = readJSON(HW_KEY, {});
+function saveHw() { writeJSON(HW_KEY, hwDone); }
+
+/* ---------------- 復習キュー v2（waza-forge-rq-v1） ---------------- */
+const RQ_KEY = "waza-forge-rq-v1";
+const RQ_INTERVALS = [1, 3, 7, 18, 45, 112];
+const RQ_DAY_LIMIT = 5;
+let reviewQueue = readJSON(RQ_KEY, []);
+if (!Array.isArray(reviewQueue)) reviewQueue = [];
+function saveRQ() { writeJSON(RQ_KEY, reviewQueue); }
+/* data:{q,opts,ans,exp,tag}／dueNow:trueで即最優先（自信ベット💪不正解用） */
+function rqUpsert(id, data, dueNow) {
+  const now = Date.now();
+  const due = dueNow ? now : now + 86400000;
+  let item = reviewQueue.find((r) => r.id === id);
+  const payload = { id, due, interval: 1, v: 2, q: data.q, opts: data.opts, ans: data.ans, exp: data.exp, app: "waza", tag: data.tag || "" };
+  if (!item) reviewQueue.push(payload); else Object.assign(item, payload);
+  saveRQ();
+  return payload;
+}
+function rqAnswer(item, correct) {
+  if (correct) {
+    const idx = RQ_INTERVALS.indexOf(item.interval);
+    item.interval = (idx >= 0 && idx < RQ_INTERVALS.length - 1) ? RQ_INTERVALS[idx + 1] : Math.round(item.interval * 2.5);
+  } else {
+    item.interval = 1;
+  }
+  item.due = Date.now() + item.interval * 86400000;
+  saveRQ();
+}
+function rqDueList() {
+  const now = Date.now();
+  return reviewQueue.filter((r) => r && typeof r.due === "number" && r.due <= now).slice(0, RQ_DAY_LIMIT);
+}
+function rqResolveQuestion(item) {
+  if (!item || !item.q || !Array.isArray(item.opts)) return null;
+  return { q: item.q, opts: item.opts, ans: item.ans, exp: item.exp, tag: item.tag };
+}
+/* 技の問題群からRQ v2ペイロードを作る（不正解時に登録）。dueNow=true（💪自信あり不正解）は最優先で即再出題 */
+function registerWrongRQ(w, kind, idx, q, dueNow) {
+  const id = "waza-" + w.id + "-" + kind + idx;
+  return rqUpsert(id, { q: q.q, opts: q.opts, ans: q.ans, exp: q.exp, tag: w.id }, !!dueNow);
+}
+
+/* ---- 🦠 サビマップ：waza-forge-fresh-v1 ---- */
+const FRESH_KEY = "waza-forge-fresh-v1";
+let freshMap = readJSON(FRESH_KEY, {});
+function saveFresh() { writeJSON(FRESH_KEY, freshMap); }
+function markFresh(wazaId) {
+  if (!wazaId || !WAZAS.find((w) => w.id === wazaId)) return;
+  freshMap[wazaId] = Date.now();
+  saveFresh();
+}
+function rustStage(wazaId) {
+  if (!progress.done[wazaId]) return null;
+  const ts = freshMap[wazaId];
+  if (!ts) return "std";
+  const days = (Date.now() - ts) / 86400000;
+  if (days < 3) return "fresh";
+  if (days < 10) return "std";
+  if (days < 21) return "dull";
+  if (days < 45) return "rust1";
+  return "rust2";
+}
+function rustSummaryCount() {
+  return WAZAS.filter((w) => { const r = rustStage(w.id); return r === "rust1" || r === "rust2"; }).length;
+}
+let justRepaintedId = null;
+
+/* ---- ⚡ FORGE共有XP：forge-xp-v1 ---- */
+const XP_KEY = "forge-xp-v1";
+function loadXP() { const o = readJSON(XP_KEY, { xp: 0 }); return typeof o.xp === "number" && isFinite(o.xp) ? o.xp : 0; }
+function addXP(n) { const xp = Math.max(0, loadXP() + (n || 0)); writeJSON(XP_KEY, { xp }); return xp; }
+function xpLevel(xp) { return 1 + Math.floor(xp / 120); }
+function renderXPHeader() {
+  const xp = loadXP();
+  const lv = xpLevel(xp);
+  const inLevel = xp - (lv - 1) * 120;
+  const pct = Math.max(0, Math.min(100, Math.round((inLevel / 120) * 100)));
+  $("xpLv").textContent = "⚡FORGE Lv." + lv;
+  $("xpBarFill").style.width = pct + "%";
+  $("xpSub").textContent = "経験値 " + inLevel + "/120（次のレベルまで " + (120 - inLevel) + "）";
+  const pv = $("passportLv"); if (pv) pv.textContent = "Lv." + lv;
+}
+
+/* ---- 🎓 教えるモード：forge-teach-v1 ---- */
+const TEACH_KEY = "forge-teach-v1";
+function loadTeach() { const a = readJSON(TEACH_KEY, []); return Array.isArray(a) ? a : []; }
+function saveTeach(list) { writeJSON(TEACH_KEY, list.slice(-200)); }
+function addTeachNote(lessonId, txt) {
+  if (!txt || !txt.trim()) return;
+  const list = loadTeach();
+  list.push({ app: "waza", lesson: lessonId, txt: txt.trim().slice(0, 300), ts: Date.now() });
+  saveTeach(list);
+  addXP(5);
+  renderXPHeader();
+}
+function teachNoteForAppLesson(app, lessonId) {
+  if (!lessonId) return null;
+  const list = loadTeach();
+  for (let i = list.length - 1; i >= 0; i--) { if (list[i].app === app && list[i].lesson === lessonId) return list[i]; }
+  return null;
+}
+function withTeachNote(expHtml, app, lessonId) {
+  const note = teachNoteForAppLesson(app, lessonId);
+  if (!note) return expHtml;
+  return expHtml + "<br><br>🎓 あの日の俺：『" + escapeHtml(note.txt) + "』";
+}
+const APP_META = {
+  waza: { emoji: "🛠", name: "WAZA" }, arc: { emoji: "⚡", name: "ARC" }, force: { emoji: "🔧", name: "FORCE" },
+  volt: { emoji: "💡", name: "VOLT" }, bend: { emoji: "📐", name: "BEND" }, gear: { emoji: "⚙", name: "GEAR" },
+  coat: { emoji: "🎨", name: "COAT" }, sketch: { emoji: "✏️", name: "SKETCH" }
+};
+function lessonLabel(app, lessonId) {
+  if (app === "waza") {
+    const w = WAZAS.find((x) => x.id === lessonId);
+    return w ? (w.tool + " " + w.toolName) : (lessonId || "？");
+  }
+  return (lessonId || "？").toUpperCase();
+}
+function renderTeachModal() {
+  const list = loadTeach().slice().reverse();
+  const wrap = $("tmList");
+  if (!list.length) { wrap.innerHTML = '<div class="tm-empty">まだ書いたノートがない。<br>技をクリアして書いてみよう。</div>'; return; }
+  wrap.innerHTML = list.map((n) => {
+    const meta = APP_META[n.app] || { emoji: "❔", name: n.app };
+    return '<div class="tm-item"><b>' + meta.emoji + " " + meta.name + " " + escapeHtml(lessonLabel(n.app, n.lesson)) + "</b><br>" + escapeHtml(n.txt) + "</div>";
+  }).join("");
+}
+function wireTeachBox(prefix, lessonId) {
+  const box = $(prefix + "TeachBox");
+  if (!box) return;
+  box.style.display = "block";
+  box.innerHTML =
+    '<div class="teachlabel">🎓 明日入る新人に、今日のことを1〜2行で説明して</div>' +
+    '<textarea id="' + prefix + 'TeachInput" maxlength="200" placeholder="例：ガイドカーブは実エッジを選ぶ。描き直すとズレて死ぬ。"></textarea>' +
+    '<div class="teachbtnrow"><button class="cta alt" id="' + prefix + 'TeachLater" style="flex:1;margin-top:0">あとで</button>' +
+    '<button class="cta" id="' + prefix + 'TeachSend" style="flex:1;margin-top:0">送信</button></div>';
+  $(prefix + "TeachSend").addEventListener("click", () => {
+    const v = $(prefix + "TeachInput").value;
+    if (!v || !v.trim()) return;
+    addTeachNote(lessonId, v);
+    box.innerHTML = '<div class="teachdone">🎓 ノートに保存した</div>';
+  });
+  $(prefix + "TeachLater").addEventListener("click", () => { box.style.display = "none"; });
+}
+
+/* ---- 🎯 自信ベット：forge-conf-v1 ---- */
+const CONF_KEY = "forge-conf-v1";
+function loadConfHits() { const o = readJSON(CONF_KEY, { hits: [] }); return Array.isArray(o.hits) ? o.hits : []; }
+function pushConfHit(correct) {
+  const hits = loadConfHits();
+  hits.push(correct ? 1 : 0);
+  writeJSON(CONF_KEY, { hits: hits.slice(-40) });
+}
+function confAccuracyPct() {
+  const hits = loadConfHits();
+  if (hits.length < 10) return null;
+  return Math.round((hits.reduce((a, b) => a + b, 0) / hits.length) * 100);
+}
+function renderConfMeter() {
+  const pct = confAccuracyPct();
+  $("confMeter").textContent = "🎯 自信の精度 " + (pct === null ? "計測中" : pct + "%");
+}
+/* 自信ベット共通フロー：全対象設問UIから1関数を呼ぶ（コピペ禁止） */
+function startConfidenceFlow(cfg) {
+  const host = cfg.hostEl;
+  const box = document.createElement("div");
+  box.className = "confbox";
+  box.innerHTML = '<button type="button" class="confchip sure">💪 自信あり</button><button type="button" class="confchip fifty">🤔 五分五分</button>';
+  host.insertAdjacentElement("afterend", box);
+  function finish(conf) {
+    box.remove();
+    let xp = 0, note = "";
+    if (conf === "sure") {
+      pushConfHit(cfg.correct);
+      if (cfg.correct) xp = 3; else { xp = 0; note = "過信サビ⚠ ここが一番伸びる場所"; }
+    } else {
+      xp = cfg.correct ? 2 : 1;
+    }
+    if (xp > 0) addXP(xp);
+    renderXPHeader();
+    renderConfMeter();
+    cfg.onReveal(conf, note);
+  }
+  box.querySelector(".sure").addEventListener("click", () => { vib(10); finish("sure"); });
+  box.querySelector(".fifty").addEventListener("click", () => { vib(10); finish("fifty"); });
+}
+
+/* ---- 🎰 ご褒美ガチャ＋称号：forge-titles-v1 ---- */
+const TITLES_KEY = "forge-titles-v1";
+const WAZA_TITLES = { base: "見習い職人", rare: "段取り上手", superrare: "親方" };
+const RARE_POOL_GENERIC = ["朝の鍛冶屋", "コツコツの鬼", "サビ落とし職人", "図面の虫", "現場の目利き"];
+function loadTitles() { const a = readJSON(TITLES_KEY, []); return Array.isArray(a) ? a : []; }
+function saveTitles(list) { writeJSON(TITLES_KEY, list); }
+function hasTitle(name) { return loadTitles().some((t) => t.name === name); }
+function grantTitle(name) {
+  if (!name || hasTitle(name)) return false;
+  const list = loadTitles();
+  list.push({ id: "waza-" + Date.now() + "-" + Math.floor(Math.random() * 1000), name, app: "waza", ts: Date.now() });
+  saveTitles(list);
+  return true;
+}
+function renderTitleShelf() {
+  const wrap = $("titleShelf");
+  const earned = loadTitles();
+  const earnedNames = earned.map((t) => t.name);
+  const defs = [{ name: WAZA_TITLES.base, emoji: "🥉" }, { name: WAZA_TITLES.rare, emoji: "🥈" }, { name: WAZA_TITLES.superrare, emoji: "🥇" }];
+  const specificGot = defs.filter((d) => earnedNames.includes(d.name)).length;
+  const extra = Math.max(0, earned.length - specificGot);
+  let html = defs.map((d) => {
+    const got = earnedNames.includes(d.name);
+    return '<div class="tsbadge' + (got ? " got" : "") + '"><div class="tsemoji">' + (got ? d.emoji : "❔") + '</div><div class="tsname">' + (got ? escapeHtml(d.name) : "？？？") + "</div></div>";
+  }).join("");
+  if (extra > 0) html += '<div class="tsbadge extra">+' + extra + "</div>";
+  wrap.innerHTML = html;
+}
+function gachaDraw(isBoss) {
+  const r = Math.random();
+  const superT = isBoss ? 0.08 : 0.04;
+  const rareT = isBoss ? 0.32 : 0.16;
+  if (r < superT) return "super";
+  if (r < superT + rareT) return "rare";
+  return "normal";
+}
+function pickGenericRareTitle() {
+  const pool = RARE_POOL_GENERIC.filter((n) => !hasTitle(n));
+  const src = pool.length ? pool : RARE_POOL_GENERIC;
+  return src[(Math.random() * src.length) | 0];
+}
+function runGacha(isBoss) {
+  const grade = gachaDraw(!!isBoss);
+  let titleName = null;
+  if (grade === "super") { titleName = WAZA_TITLES.superrare; grantTitle(titleName); }
+  else if (grade === "rare") { titleName = pickGenericRareTitle(); grantTitle(titleName); }
+  showGachaModal(grade, titleName);
+}
+function runGachaFx(grade) {
+  const cv = $("gachaFx");
+  const ctx = cv.getContext("2d");
+  if (!ctx) return;
+  const sheet = cv.parentElement;
+  cv.width = Math.max(2, sheet.clientWidth);
+  cv.height = Math.max(2, sheet.clientHeight);
+  /* WAZAオリジナル：火花＋真鍮の粉（焼き印テーマ） */
+  const colors = grade === "super" ? ["255,215,110", "233,165,74"] : grade === "rare" ? ["232,228,218", "200,190,175"] : ["233,165,74", "180,150,110"];
+  const N = grade === "super" ? 90 : grade === "rare" ? 50 : 22;
+  const parts = [];
+  for (let i = 0; i < N; i++) {
+    parts.push({ x: cv.width / 2, y: cv.height * 0.55, vx: (Math.random() - 0.5) * (grade === "super" ? 260 : 170),
+      vy: -(80 + Math.random() * (grade === "super" ? 260 : 170)), life: 1, c: colors[(Math.random() * colors.length) | 0] });
+  }
+  let t0 = null;
+  const dur = grade === "super" ? 2000 : 900;
+  function frame(now) {
+    if (!t0) t0 = now;
+    const el = now - t0;
+    if (cv.width > 0 && cv.height > 0) {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      parts.forEach((p) => {
+        p.x += p.vx * 0.016; p.vy += 340 * 0.016; p.y += p.vy * 0.016; p.life -= 0.012;
+        if (p.life > 0 && isFinite(p.x) && isFinite(p.y)) {
+          ctx.fillStyle = "rgba(" + p.c + "," + Math.max(0, p.life * 0.9) + ")";
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2 + (1 - p.life) * 4, 0, 6.29); ctx.fill();
+        }
+      });
+      if (grade === "super") {
+        const fx = (el / dur) * (cv.width + 140) - 70;
+        const grad = ctx.createLinearGradient(fx - 40, 0, fx + 40, 0);
+        grad.addColorStop(0, "rgba(255,224,150,0)"); grad.addColorStop(0.5, "rgba(255,236,190,0.85)"); grad.addColorStop(1, "rgba(255,224,150,0)");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, cv.width, cv.height);
+      }
+    }
+    if (el < dur) requestAnimationFrame(frame);
+    else if (cv.width > 0 && cv.height > 0) ctx.clearRect(0, 0, cv.width, cv.height);
+  }
+  requestAnimationFrame(frame);
+}
+function showGachaModal(grade, titleName) {
+  const modal = $("gachaModal");
+  modal.classList.add("show");
+  $("gachaRoll").style.display = "block";
+  $("gachaResultBox").style.display = "none";
+  runGachaFx(grade);
+  vib(grade === "super" ? [30, 40, 30, 40, 60] : grade === "rare" ? [20, 30, 40] : [15]);
+  setTimeout(() => {
+    $("gachaRoll").style.display = "none";
+    $("gachaResultBox").style.display = "block";
+    const gradeLabel = grade === "super" ? "✨ 超レア ✨" : grade === "rare" ? "🥈 レア" : "🔨 いつもの一打";
+    $("gachaEmoji").textContent = grade === "super" ? "🥇" : grade === "rare" ? "🥈" : "🔨";
+    $("gachaGradeLine").className = "gm-grade " + grade;
+    $("gachaGradeLine").textContent = gradeLabel;
+    $("gachaTitleLine").textContent = titleName ? "称号「" + titleName + "」獲得！" : "また挑戦しよう";
+    renderTitleShelf();
+  }, 800);
+}
+$("btnGachaClose").addEventListener("click", () => { $("gachaModal").classList.remove("show"); });
+
+/* ---- 🦠 再塗装カウンタ（ローカル専用・waza-forge-meta-v1） ---- */
+const META_KEY = "waza-forge-meta-v1";
+function loadMeta() { const o = readJSON(META_KEY, { repaintCount: 0 }); return typeof o === "object" ? o : { repaintCount: 0 }; }
+function saveMeta(m) { writeJSON(META_KEY, m); }
+function bumpRepaintCount() {
+  const m = loadMeta();
+  m.repaintCount = (m.repaintCount || 0) + 1;
+  saveMeta(m);
+  if (m.repaintCount % 3 === 0) runGacha(false);
+}
+
+/* ---- 🔀 FORGE DAILY：forge-daily-v1 ---- */
+const DAILY_KEY = "forge-daily-v1";
+const DAILY_SIBLINGS = [
+  { key: "arc", emoji: "⚡", name: "ARC", rq: "arc-forge-rq-v1" },
+  { key: "force", emoji: "🔧", name: "FORCE", rq: "force-forge-rq-v1" },
+  { key: "volt", emoji: "💡", name: "VOLT", rq: "volt-forge-rq-v1" },
+  { key: "bend", emoji: "📐", name: "BEND", rq: "bend-forge-rq-v1" },
+  { key: "gear", emoji: "⚙", name: "GEAR", rq: "gear-forge-rq-v1" },
+  { key: "coat", emoji: "🎨", name: "COAT", rq: "coat-forge-rq-v1" },
+  { key: "sketch", emoji: "✏️", name: "SKETCH", rq: "sketch-forge-rq-v1" }
+];
+function dailyLoadAppQueue(rqKey) { const a = readJSON(rqKey, []); return Array.isArray(a) ? a : []; }
+function dailySaveAppQueue(rqKey, arr) { writeJSON(rqKey, arr); }
+function loadDailyMeta() { const o = readJSON(DAILY_KEY, { date: "", doneCount: 0 }); return o && o.date !== undefined ? o : { date: "", doneCount: 0 }; }
+function saveDailyMeta(m) { writeJSON(DAILY_KEY, m); }
+function todayStr() { return new Date().toISOString().slice(0, 10); }
+function dailyDoneToday() { const m = loadDailyMeta(); return m.date === todayStr() && m.doneCount > 0; }
+function buildDailySet() {
+  const now = Date.now();
+  const perApp = {};
+  DAILY_SIBLINGS.forEach((app) => {
+    let q = [];
+    try {
+      q = dailyLoadAppQueue(app.rq).filter((it) => it && it.v === 2 && typeof it.due === "number" && it.due <= now && it.q && Array.isArray(it.opts));
+      q.sort((a, b) => (now - b.due) - (now - a.due));
+    } catch (e) { q = []; }
+    perApp[app.key] = q;
+  });
+  const picked = [];
+  let guard = 0;
+  while (picked.length < 5 && guard < 200) {
+    guard++;
+    let any = false;
+    for (const app of DAILY_SIBLINGS) {
+      const q = perApp[app.key];
+      if (q && q.length) {
+        picked.push({ app: app.key, emoji: app.emoji, name: app.name, rqKey: app.rq, item: q.shift() });
+        any = true;
+        if (picked.length >= 5) break;
+      }
+    }
+    if (!any) break;
+  }
+  return picked;
+}
+function dailyWriteBack(entry, correct) {
+  try {
+    const arr = dailyLoadAppQueue(entry.rqKey);
+    const idx = arr.findIndex((r) => r && r.id === entry.item.id);
+    if (idx < 0) return;
+    const it = arr[idx];
+    if (correct) {
+      const i2 = RQ_INTERVALS.indexOf(it.interval);
+      it.interval = (i2 >= 0 && i2 < RQ_INTERVALS.length - 1) ? RQ_INTERVALS[i2 + 1] : Math.round((it.interval || 1) * 2.5);
+    } else it.interval = 1;
+    it.due = Date.now() + it.interval * 86400000;
+    dailySaveAppQueue(entry.rqKey, arr);
+  } catch (e) { /* 黙ってスキップ */ }
+}
+function dailyWriteBackForce(entry) {
+  try {
+    const arr = dailyLoadAppQueue(entry.rqKey);
+    const idx = arr.findIndex((r) => r && r.id === entry.item.id);
+    if (idx < 0) return;
+    arr[idx].due = Date.now(); arr[idx].interval = 1;
+    dailySaveAppQueue(entry.rqKey, arr);
+  } catch (e) { /* 黙ってスキップ */ }
+}
+let DAILY_SET_CACHE = null;
+function renderDailyCard() {
+  const btn = $("btnDaily");
+  if (dailyDoneToday()) { btn.style.display = "none"; DAILY_SET_CACHE = null; return; }
+  const set = buildDailySet();
+  DAILY_SET_CACHE = set;
+  if (set.length < 2) { btn.style.display = "none"; return; }
+  btn.style.display = "flex";
+  $("dailyTitle").textContent = "🔥 FORGE DAILY ── 家族ミックス" + set.length + "問";
+}
+
+/* ---- 🛂 FORGE PASSPORT ---- */
+const PASSPORT_APPS = [
+  { key: "arc", emoji: "⚡", name: "ARC", store: "arc-forge-v2", total: 7, url: "https://pasarinobuhito0409-droid.github.io/arc-forge/" },
+  { key: "force", emoji: "🔧", name: "FORCE", store: "force-forge-v1", total: 7, url: "https://pasarinobuhito0409-droid.github.io/force-forge/" },
+  { key: "volt", emoji: "💡", name: "VOLT", store: "volt-forge-v1", total: 7, url: "https://pasarinobuhito0409-droid.github.io/volt-forge/" },
+  { key: "bend", emoji: "📐", name: "BEND", store: "bend-forge-v1", total: 7, url: "https://pasarinobuhito0409-droid.github.io/bend-forge/" },
+  { key: "gear", emoji: "⚙", name: "GEAR", store: "gear-forge-v1", total: 7, url: "https://pasarinobuhito0409-droid.github.io/gear-forge/" },
+  { key: "coat", emoji: "🎨", name: "COAT", store: "coat-forge-v1", total: 7, url: "https://pasarinobuhito0409-droid.github.io/coat-forge/" },
+  { key: "sketch", emoji: "✏️", name: "SKETCH", store: "sketch-forge-v1", total: 7, url: "https://pasarinobuhito0409-droid.github.io/sketch-forge/" }
+];
+function passportReadPct(app) {
+  try {
+    const obj = readJSON(app.store, null);
+    const done = obj && obj.done ? obj.done : null;
+    if (!done || typeof done !== "object") return null;
+    const n = Object.keys(done).filter((k) => done[k]).length;
+    return Math.max(0, Math.min(100, Math.round((n / app.total) * 100)));
+  } catch (e) { return null; }
+}
+function renderPassport() {
+  const wrap = $("passportBadges");
+  Array.from(wrap.children).forEach((c) => { if (c.id !== "pbLv") wrap.removeChild(c); });
+  PASSPORT_APPS.forEach((app) => {
+    let pct = null;
+    try { pct = passportReadPct(app); } catch (e) { pct = null; }
+    const a = document.createElement("a");
+    a.className = "pbadge"; a.href = app.url; a.target = "_blank"; a.rel = "noopener";
+    const pctText = pct === null ? "—" : pct + "%";
+    a.innerHTML = '<div class="pbemoji">' + app.emoji + '</div><div class="pbname">' + app.name + '</div><div class="pbpct">' + pctText + '</div><div class="pbbar"><div style="width:' + (pct || 0) + '%"></div></div>';
+    wrap.appendChild(a);
+  });
+}
+
+/* ---------------- 技の問題プール（RQ／DAILY／再塗装で共有） ---------------- */
+function wazaQuizPool(w) {
+  const pool = [];
+  w.whyq.forEach((item, i) => pool.push({ q: item.q, opts: item.opts, ans: item.ans, exp: item.exp, tag: w.id, kind: "why", idx: i }));
+  w.setq.fields.forEach((f, i) => { if (f.q) pool.push({ q: f.label + "の正しい設定は？", opts: f.q.choices, ans: f.q.ans, exp: f.q.why, tag: w.id, kind: "setq", idx: i }); });
+  return pool;
+}
+
+/* ---------------- 画面切りかえ ---------------- */
+function showView(name) {
+  ["viewHome", "viewWaza", "viewReview", "viewDaily", "viewRepaint"].forEach((v) => { $(v).style.display = v === name ? "block" : "none"; });
+  window.scrollTo(0, 0);
+}
+
+/* ================================================================
+   ホーム描画（シャドーボード＝ヒーロー兼マップ）
+================================================================ */
+const FUTURE_SLOTS = 8; /* 実装済み4＋シルエット8＝12スロット（DESIGN.md §5） */
+const FUTURE_EMOJI = ["🪛", "📏", "🖇", "🧰", "🔨", "🧲", "🔍", "📐"];
+function clearedCount() { return WAZAS.filter((w) => progress.done[w.id]).length; }
+function showBoardHint(msg) {
+  const el = $("boardHint");
+  el.innerHTML = msg;
+  el.classList.add("show");
+  clearTimeout(showBoardHint._t);
+  showBoardHint._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
+function renderShadowBoard() {
+  const grid = $("boardGrid");
+  grid.innerHTML = "";
+  const total = WAZAS.length + FUTURE_SLOTS;
+  for (let i = 0; i < total; i++) {
+    const slot = document.createElement("button");
+    slot.type = "button";
+    slot.className = "slot";
+    const peg = document.createElement("div"); peg.className = "peg"; slot.appendChild(peg);
+    const wrap = document.createElement("div"); wrap.className = "toolwrap";
+    if (i < WAZAS.length) {
+      const w = WAZAS[i];
+      const done = !!progress.done[w.id];
+      const rust = done ? rustStage(w.id) : null;
+      slot.classList.toggle("locked", !done);
+      if (!done) slot.classList.add("now"); /* WAZAは技ごとに独立。順序ロックはしない（DESIGN.mdに明記なし・報告書に明記の解釈） */
+      if (rust && rust !== "std" && rust !== "fresh") slot.classList.add(rust);
+      const img = document.createElement("img"); img.className = "toolimg"; img.alt = "";
+      img.src = "assets/gen/" + w.id + ".png";
+      img.onerror = function () { this.style.display = "none"; };
+      img.onload = function () { this.style.display = "block"; emo.style.display = "none"; };
+      const emo = document.createElement("span"); emo.className = "toolemoji"; emo.textContent = w.tool;
+      wrap.appendChild(img); wrap.appendChild(emo);
+      const lbl = document.createElement("div"); lbl.className = "lbl"; lbl.textContent = done ? w.toolName : (i === firstUndoneIdx() ? "挑戦中" : "");
+      slot.appendChild(wrap); slot.appendChild(lbl);
+      slot.addEventListener("click", () => {
+        vib(8);
+        if (rust === "rust1" || rust === "rust2") openRepaint(w.id); else openWaza(w.id);
+      });
+    } else {
+      slot.classList.add("locked");
+      const img = document.createElement("img"); img.className = "toolimg"; img.alt = "";
+      img.src = "assets/gen/future" + (i - WAZAS.length) + ".png";
+      img.onerror = function () { this.style.display = "none"; };
+      img.onload = function () { this.style.display = "block"; emo.style.display = "none"; };
+      const emo = document.createElement("span"); emo.className = "toolemoji"; emo.textContent = FUTURE_EMOJI[(i - WAZAS.length) % FUTURE_EMOJI.length];
+      wrap.appendChild(img); wrap.appendChild(emo);
+      slot.appendChild(wrap);
+      slot.addEventListener("click", () => { vib(6); showBoardHint("📷 スクショを相棒に送ると<br>技が増える"); });
+    }
+    grid.appendChild(slot);
+  }
+  $("boardCap").textContent = "習得 " + clearedCount() + " / " + total;
+}
+function firstUndoneIdx() { const i = WAZAS.findIndex((w) => !progress.done[w.id]); return i < 0 ? WAZAS.length : i; }
+
+function renderWazaList() {
+  const wrap = $("wazaList");
+  wrap.innerHTML = "";
+  WAZAS.forEach((w) => {
+    const done = !!progress.done[w.id];
+    const rust = done ? rustStage(w.id) : null;
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "wazarow" + (done ? "" : " now");
+    let statTxt = done ? "✓ クリア" : "挑戦する →";
+    let statCls = "wStat" + ((rust === "rust1" || rust === "rust2") ? " " + rust : "");
+    if (rust === "rust1") statTxt = "🦠 錆びかけ";
+    if (rust === "rust2") statTxt = "🦠 再塗装しろ";
+    row.innerHTML = '<div class="wIco">' + w.tool + '</div><div class="wMain"><div class="wTitle">' + escapeHtml(w.toolName) + '</div><div class="wSub">' + escapeHtml(w.title) + '</div></div><div class="' + statCls + '">' + statTxt + "</div>";
+    row.addEventListener("click", () => { if (rust === "rust1" || rust === "rust2") openRepaint(w.id); else openWaza(w.id); });
+    wrap.appendChild(row);
+  });
+}
+
+function renderRQCard() {
+  const due = rqDueList();
+  const btn = $("btnRQ");
+  if (!due.length) { btn.style.display = "none"; return; }
+  btn.style.display = "flex";
+  $("rqTitle").textContent = "⚡ 今日の復習 " + due.length + "問";
+}
+
+function renderRustSummary() {
+  const n = rustSummaryCount();
+  const btn = $("btnRustSummary");
+  if (!n) { btn.style.display = "none"; return; }
+  btn.style.display = "block";
+  btn.textContent = "🦠 錆びかけ " + n + "件";
+}
+
+function renderResume() {
+  const btn = $("btnResume");
+  const idx = firstUndoneIdx();
+  if (idx >= WAZAS.length) {
+    btn.innerHTML = "🔁 全4技クリア！<small>復習キューで磨き続けろ</small>";
+    btn.onclick = () => { if (rqDueList().length) openReview(); else openWaza(WAZAS[0].id); };
+  } else {
+    const w = WAZAS[idx];
+    btn.innerHTML = "▶ つづきから：" + w.tool + " " + escapeHtml(w.toolName) + "<small>" + escapeHtml(w.title) + "</small>";
+    btn.onclick = () => openWaza(w.id);
+  }
+}
+
+function renderProgress() {
+  const n = clearedCount();
+  $("progText").textContent = n + " / " + WAZAS.length;
+  $("progFill").style.width = Math.round((n / WAZAS.length) * 100) + "%";
+}
+
+function renderStreak() {
+  const s = progress.streak;
+  $("streakLine").textContent = s.n > 0 ? "🔥 継続 " + s.n + "週目" : "";
+}
+
+function renderHome() {
+  renderXPHeader();
+  renderConfMeter();
+  renderRustSummary();
+  renderDailyCard();
+  renderRQCard();
+  renderShadowBoard();
+  renderTitleShelf();
+  renderPassport();
+  renderResume();
+  renderProgress();
+  renderWazaList();
+  renderStreak();
+}
+$("btnRustSummary").addEventListener("click", () => {
+  const w = WAZAS.find((x) => { const r = rustStage(x.id); return r === "rust1" || r === "rust2"; });
+  if (w) openRepaint(w.id);
+});
+$("btnRQ").addEventListener("click", openReview);
+$("btnDaily").addEventListener("click", openDaily);
+$("btnTeachNote").addEventListener("click", () => { renderTeachModal(); $("teachModal").classList.add("show"); });
+$("tmClose").addEventListener("click", () => { $("teachModal").classList.remove("show"); });
+$("teachModal").addEventListener("click", (e) => { if (e.target === $("teachModal")) $("teachModal").classList.remove("show"); });
+
+/* ================================================================
+   技（レッスン）フロー：設定当て → なぜ問答 → 手順並べ替え → 実機ミッション → クリア
+================================================================ */
+let cur = null, curAlready = false;
+function renderStepDots(activeIdx) {
+  const wrap = $("wzSteps");
+  wrap.innerHTML = "";
+  for (let i = 0; i < 4; i++) {
+    const d = document.createElement("div");
+    d.className = "stepdot" + (i <= activeIdx ? " on" : "");
+    wrap.appendChild(d);
+  }
+}
+function setWazaPhase(name) {
+  const map = { setq: ["phIntro", "phSetq"], why: ["phWhy"], ord: ["phOrd"], hw: ["phHw"], clear: ["phClear"] };
+  const all = ["phIntro", "phSetq", "phWhy", "phOrd", "phHw", "phClear"];
+  const show = map[name] || [];
+  all.forEach((id) => { $(id).style.display = show.includes(id) ? "block" : "none"; });
+  window.scrollTo(0, 0);
+}
+function openWaza(id) {
+  const w = WAZAS.find((x) => x.id === id);
+  if (!w) return;
+  cur = w;
+  curAlready = !!progress.done[w.id];
+  showView("viewWaza");
+  $("wzTag").textContent = w.tool + " " + w.src;
+  $("wzTitle").textContent = w.toolName;
+  $("wzIntro").innerHTML = w.intro;
+  if (w.shot) { $("shotWrap").style.display = "block"; $("wzShot").src = w.shot; } else { $("shotWrap").style.display = "none"; }
+  startSetq(w);
+}
+$("btnBackWaza").addEventListener("click", () => { renderHome(); showView("viewHome"); });
+
+/* ---- ① 設定当て ---- */
+let setqFieldState = [];
+function startSetq(w) { setWazaPhase("setq"); renderStepDots(0); renderSetq(w); }
+function updateSetqGauge(total) { const g = $("setqGauge"); if (g) g.textContent = setqFieldState.filter(Boolean).length + "/" + total; }
+function renderSetq(w) {
+  const panel = $("setqPanel");
+  panel.innerHTML = "";
+  $("setqChip").textContent = w.tool + " " + w.toolName;
+  const qFields = w.setq.fields.filter((f) => !!f.q);
+  setqFieldState = qFields.map(() => false);
+  $("btnSetqNext").style.display = "none";
+
+  const titleRow = document.createElement("div");
+  titleRow.className = "swtitle";
+  titleRow.innerHTML = '<span style="color:#1a8f3c">✔</span><span style="color:#c0392b">✕</span> ' + escapeHtml(w.swtitle) + '<span class="swgauge" id="setqGauge">0/' + qFields.length + "</span>";
+  panel.appendChild(titleRow);
+
+  w.setq.fields.forEach((f) => {
+    const sec = document.createElement("div");
+    sec.className = "swsec";
+    const head = document.createElement("div"); head.className = "head"; head.textContent = f.label;
+    sec.appendChild(head);
+    const row = document.createElement("div"); row.className = "swrow";
+    const ico = document.createElement("span"); ico.className = "swico"; ico.textContent = f.ico; row.appendChild(ico);
+    const fieldEl = document.createElement("div");
+    if (f.q) {
+      fieldEl.className = "swfield q";
+      fieldEl.textContent = "？？？ ← タップ";
+      row.appendChild(fieldEl);
+      sec.appendChild(row);
+      const choicesEl = document.createElement("div");
+      choicesEl.className = "choices"; choicesEl.style.display = "none";
+      f.q.choices.forEach((c, ci) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "ch"; b.textContent = c;
+        b.addEventListener("click", () => {
+          if (fieldEl.classList.contains("hit")) return;
+          if (ci === f.q.ans) {
+            fieldEl.textContent = f.q.choices[f.q.ans];
+            fieldEl.classList.remove("q", "miss"); fieldEl.classList.add("hit");
+            choicesEl.style.display = "none";
+            const qIdx = qFields.indexOf(f);
+            if (qIdx >= 0) setqFieldState[qIdx] = true;
+            vib([15, 25, 15]);
+            const vd = document.createElement("div");
+            vd.className = "verdict"; vd.style.cssText = "background:#15271b;border:1px solid #2e7d4f;color:#c8ecd2;margin:-2px 12px 10px";
+            vd.innerHTML = "⭕ 正解。<br>" + f.q.why;
+            sec.appendChild(vd);
+            updateSetqGauge(qFields.length);
+            if (setqFieldState.every((s) => s)) { $("btnSetqNext").style.display = "block"; addXP(5); renderXPHeader(); }
+          } else {
+            fieldEl.classList.add("miss");
+            registerWrongRQ(w, "setq", w.setq.fields.indexOf(f), { q: f.label + "の正しい設定は？", opts: f.q.choices, ans: f.q.ans, exp: f.q.why });
+            setTimeout(() => fieldEl.classList.remove("miss"), 450);
+          }
+        });
+        choicesEl.appendChild(b);
+      });
+      sec.appendChild(choicesEl);
+      fieldEl.addEventListener("click", () => { if (!fieldEl.classList.contains("hit")) choicesEl.style.display = choicesEl.style.display === "none" ? "flex" : "none"; });
+    } else {
+      fieldEl.className = "swfield";
+      fieldEl.textContent = f.value;
+      row.appendChild(fieldEl);
+      sec.appendChild(row);
+    }
+    panel.appendChild(sec);
+  });
+}
+$("btnSetqNext").addEventListener("click", () => { renderStepDots(1); startWhy(cur); });
+
+/* ---- ② なぜ問答 ---- */
+let whyIdx = 0;
+function startWhy(w) { whyIdx = 0; setWazaPhase("why"); renderWhy(w, whyIdx); }
+function renderWhy(w, idx) {
+  const item = w.whyq[idx];
+  $("whyHead").textContent = "なぜ問答 " + (idx + 1) + " / " + w.whyq.length;
+  $("whyQ").innerHTML = item.q;
+  $("whyExp").style.display = "none";
+  $("btnWhyRetry").style.display = "none";
+  $("btnWhyNext").style.display = "none";
+  const wrap = $("whyOpts");
+  wrap.innerHTML = "";
+  let answered = false;
+  item.opts.forEach((o, oi) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ch"; b.textContent = o;
+    b.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+      const correct = oi === item.ans;
+      wrap.querySelectorAll(".ch").forEach((x) => { x.style.opacity = ".5"; x.disabled = true; });
+      startConfidenceFlow({
+        correct, hostEl: wrap,
+        onReveal: (conf, note) => {
+          if (!correct) registerWrongRQ(w, "why", idx, item, conf === "sure");
+          const exp = $("whyExp");
+          exp.className = "expl" + (correct ? "" : " bad");
+          exp.innerHTML = (correct ? "⭕ 正解。<br>" : "❌ おしい。<br>正解は「" + escapeHtml(item.opts[item.ans]) + "」。<br>") + item.exp + (note ? '<br><span class="confnote">' + note + "</span>" : "");
+          exp.style.display = "block";
+          if (correct) { $("btnWhyNext").style.display = "block"; $("btnWhyNext").textContent = idx < w.whyq.length - 1 ? "次へ →" : "次へ：手順並べ替え →"; }
+          else { $("btnWhyRetry").style.display = "block"; }
+        }
+      });
+    });
+    wrap.appendChild(b);
+  });
+}
+$("btnWhyRetry").addEventListener("click", () => renderWhy(cur, whyIdx));
+$("btnWhyNext").addEventListener("click", () => {
+  if (whyIdx < cur.whyq.length - 1) { whyIdx++; renderWhy(cur, whyIdx); }
+  else { renderStepDots(2); startOrd(cur); }
+});
+
+/* ---- ③ 手順並べ替え（タップ採番・ドラッグ不要） ---- */
+let ordDisplay = [], ordTapSeq = [], ordRows = [];
+function stripOrdPrefix(s) { return s.replace(/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/, ""); }
+function startOrd(w) { setWazaPhase("ord"); $("ordTitle").textContent = w.ordq.title; resetOrd(w); }
+function resetOrd(w) {
+  ordTapSeq = [];
+  ordDisplay = shuffleArr(w.ordq.steps.map((_, i) => i));
+  $("ordExp").style.display = "none";
+  $("btnOrdRetry").style.display = "none";
+  $("btnOrdNext").style.display = "none";
+  $("btnOrdJudge").style.display = "block";
+  $("btnOrdJudge").disabled = true;
+  $("btnOrdReset").style.display = "block";
+  renderOrd(w);
+}
+function renderOrd(w) {
+  const wrap = $("ordList");
+  wrap.innerHTML = "";
+  ordRows = [];
+  ordDisplay.forEach((origIdx) => {
+    const row = document.createElement("button");
+    row.type = "button"; row.className = "ordstep";
+    const numSpan = document.createElement("span"); numSpan.className = "num";
+    const txtSpan = document.createElement("span"); txtSpan.textContent = stripOrdPrefix(w.ordq.steps[origIdx]);
+    row.appendChild(numSpan); row.appendChild(txtSpan);
+    const seq = ordTapSeq.indexOf(origIdx);
+    if (seq >= 0) { numSpan.textContent = String(seq + 1); row.classList.add("numbered"); }
+    row.addEventListener("click", () => {
+      if (ordTapSeq.includes(origIdx)) return;
+      ordTapSeq.push(origIdx);
+      vib(8);
+      renderOrd(w);
+      $("btnOrdJudge").disabled = ordTapSeq.length < w.ordq.steps.length;
+    });
+    ordRows.push({ row, origIdx });
+    wrap.appendChild(row);
+  });
+}
+$("btnOrdReset").addEventListener("click", () => resetOrd(cur));
+$("btnOrdJudge").addEventListener("click", () => {
+  const w = cur;
+  const correct = ordTapSeq.every((v, i) => v === i);
+  ordRows.forEach(({ row, origIdx }) => {
+    const seq = ordTapSeq.indexOf(origIdx);
+    row.classList.add(seq === origIdx ? "correctpos" : "wrongpos");
+  });
+  $("btnOrdJudge").style.display = "none";
+  $("btnOrdReset").style.display = "none";
+  const exp = $("ordExp");
+  if (correct) {
+    exp.className = "expl";
+    exp.innerHTML = "⭕ 正しい手順！<br>" + w.ordq.exp;
+    exp.style.display = "block";
+    $("btnOrdNext").style.display = "block";
+    vib([15, 25, 15]);
+    addXP(5); renderXPHeader();
+    finalizeWazaClear(w);
+  } else {
+    exp.className = "expl bad";
+    const correctList = w.ordq.steps.map((s) => "・" + escapeHtml(s)).join("<br>");
+    exp.innerHTML = "❌ 順番がズレた。<br>正しい手順：<br>" + correctList + "<br><br>" + w.ordq.exp;
+    exp.style.display = "block";
+    $("btnOrdRetry").style.display = "block";
+  }
+});
+$("btnOrdRetry").addEventListener("click", () => resetOrd(cur));
+$("btnOrdNext").addEventListener("click", () => { renderStepDots(3); startHw(cur); });
+
+/* ---- ④ 実機ミッション（任意） ---- */
+function startHw(w) {
+  setWazaPhase("hw");
+  $("hwTask").innerHTML = w.hw.task;
+  $("hwSteps").innerHTML = w.hw.steps.map((s) => "<li>" + escapeHtml(s) + "</li>").join("");
+  const already = !!hwDone[w.id];
+  $("hwDoneMsg").style.display = already ? "block" : "none";
+  $("hwBtnRow").style.display = already ? "none" : "flex";
+}
+$("btnHwDone").addEventListener("click", () => {
+  const w = cur;
+  if (!hwDone[w.id]) { hwDone[w.id] = true; saveHw(); addXP(5); renderXPHeader(); markFresh(w.id); }
+  $("hwDoneMsg").style.display = "block";
+  $("hwBtnRow").style.display = "none";
+  vib([15, 25, 15]);
+});
+$("btnHwLater").addEventListener("click", () => { goClear(cur); });
+$("btnHwNext").addEventListener("click", () => { goClear(cur); });
+
+/* ---- ⑤ クリア ---- */
+function finalizeWazaClear(w) {
+  if (progress.done[w.id]) return; /* 復習時の二重付与を防ぐ */
+  progress.done[w.id] = true;
+  bumpStreak();
+  saveProgress();
+  markFresh(w.id);
+  addXP(20); renderXPHeader();
+  const isFirstEver = clearedCount() === 1;
+  if (isFirstEver) grantTitle(WAZA_TITLES.base);
+  runGacha(false);
+}
+function goClear(w) {
+  setWazaPhase("clear");
+  renderStepDots(4);
+  $("clearStamp").textContent = w.tool;
+  $("clearMsg").innerHTML = curAlready
+    ? "🔁 復習おつかれ。<br>『" + escapeHtml(w.toolName) + "』の記憶が固定された。"
+    : "🔧 技クリア！<br>シャドーボードに<br>『" + escapeHtml(w.toolName) + "』が掛かった。";
+  wireTeachBox("cl", w.id);
+}
+$("btnGoHome").addEventListener("click", () => { renderHome(); showView("viewHome"); });
+
+/* ================================================================
+   ⚡ 復習キュー
+================================================================ */
+let rqSet = [], rqIdx = 0, rqScore = 0;
+function openReview() {
+  rqSet = rqDueList().map((item) => ({ item, q: rqResolveQuestion(item) })).filter((x) => x.q);
+  if (!rqSet.length) { renderHome(); showView("viewHome"); return; }
+  rqIdx = 0; rqScore = 0;
+  showView("viewReview");
+  $("reviewPlay").style.display = "block";
+  $("reviewResult").style.display = "none";
+  renderRQQ();
+}
+function renderRQQ() {
+  const { item, q } = rqSet[rqIdx];
+  $("rqProgress").textContent = "第" + (rqIdx + 1) + "問 ／ " + rqSet.length + "問中（忘れかけた頃の再登場）";
+  $("rqText").innerHTML = q.q;
+  $("rqExp").style.display = "none";
+  $("btnRQNext").style.display = "none";
+  const wrap = $("rqOpts");
+  wrap.innerHTML = "";
+  let answered = false;
+  q.opts.forEach((o, idx) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = (idx + 1) + ". " + o;
+    b.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+      const correct = idx === q.ans;
+      wrap.querySelectorAll(".opt").forEach((x) => x.classList.add("dim"));
+      startConfidenceFlow({
+        correct, hostEl: wrap,
+        onReveal: (conf, note) => {
+          if (correct) { rqScore++; markFresh(q.tag); addXP(3); renderXPHeader(); }
+          if (conf === "sure" && !correct) { item.due = Date.now(); item.interval = 1; saveRQ(); } else rqAnswer(item, correct);
+          wrap.querySelectorAll(".opt").forEach((x, xi) => { if (xi === q.ans) x.classList.add("correct"); else if (xi === idx) x.classList.add("wrong"); else x.classList.add("dim"); });
+          $("rqExp").innerHTML = withTeachNote(q.exp, "waza", q.tag) + (note ? '<br><span class="confnote">' + note + "</span>" : "");
+          $("rqExp").style.display = "block";
+          $("btnRQNext").style.display = "block";
+          $("btnRQNext").textContent = rqIdx < rqSet.length - 1 ? "つぎ →" : "結果を見る →";
+        }
+      });
+    });
+    wrap.appendChild(b);
+  });
+}
+$("btnRQNext").addEventListener("click", () => {
+  if (rqIdx < rqSet.length - 1) { rqIdx++; renderRQQ(); }
+  else { $("reviewPlay").style.display = "none"; $("reviewResult").style.display = "block"; $("rqResultScore").textContent = rqScore + " / " + rqSet.length; bumpStreak(); saveProgress(); }
+});
+$("btnRQHome").addEventListener("click", () => { renderHome(); showView("viewHome"); });
+$("btnBackRQ").addEventListener("click", () => { renderHome(); showView("viewHome"); });
+
+/* ================================================================
+   🔀 FORGE DAILY
+================================================================ */
+let dySet = [], dyIdx = 0, dyScore = 0;
+function openDaily() {
+  dySet = DAILY_SET_CACHE && DAILY_SET_CACHE.length ? DAILY_SET_CACHE : buildDailySet();
+  if (dySet.length < 2) { renderHome(); showView("viewHome"); return; }
+  dyIdx = 0; dyScore = 0;
+  showView("viewDaily");
+  $("dailyPlay").style.display = "block";
+  $("dailyResult").style.display = "none";
+  renderDYQ();
+}
+function renderDYQ() {
+  const entry = dySet[dyIdx];
+  const q = entry.item;
+  $("dyProgress").textContent = "第" + (dyIdx + 1) + "問 ／ " + dySet.length + "問中（家族ミックス）";
+  $("dySrcChip").innerHTML = '<span class="srcbadge">' + entry.emoji + " " + escapeHtml(entry.name) + "</span>";
+  $("dyText").innerHTML = q.q;
+  $("dyExp").style.display = "none";
+  $("btnDailyNext").style.display = "none";
+  const wrap = $("dyOpts");
+  wrap.innerHTML = "";
+  const isOkNg = Array.isArray(q.opts) && q.opts.length === 2 && q.opts[0] === "OK" && q.opts[1] === "NG";
+  let answered = false;
+  (q.opts || []).forEach((o, idx) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = isOkNg ? o : (idx + 1) + ". " + o;
+    b.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+      const correct = idx === q.ans;
+      wrap.querySelectorAll(".opt").forEach((x) => x.classList.add("dim"));
+      startConfidenceFlow({
+        correct, hostEl: wrap,
+        onReveal: (conf, note) => {
+          if (correct) dyScore++;
+          if (conf === "sure" && !correct) dailyWriteBackForce(entry); else dailyWriteBack(entry, correct);
+          wrap.querySelectorAll(".opt").forEach((x, xi) => { if (xi === q.ans) x.classList.add("correct"); else if (xi === idx) x.classList.add("wrong"); else x.classList.add("dim"); });
+          $("dyExp").innerHTML = (q.exp || "") + (note ? '<br><span class="confnote">' + note + "</span>" : "");
+          $("dyExp").style.display = "block";
+          $("btnDailyNext").style.display = "block";
+          $("btnDailyNext").textContent = dyIdx < dySet.length - 1 ? "つぎ →" : "結果を見る →";
+        }
+      });
+    });
+    wrap.appendChild(b);
+  });
+}
+$("btnDailyNext").addEventListener("click", () => {
+  if (dyIdx < dySet.length - 1) { dyIdx++; renderDYQ(); }
+  else {
+    $("dailyPlay").style.display = "none"; $("dailyResult").style.display = "block"; $("dyResultScore").textContent = dyScore + " / " + dySet.length;
+    saveDailyMeta({ date: todayStr(), doneCount: dySet.length });
+    addXP(15); renderXPHeader(); runGacha(false);
+  }
+});
+$("btnDailyHome").addEventListener("click", () => { renderHome(); showView("viewHome"); });
+$("btnBackDaily").addEventListener("click", () => { renderHome(); showView("viewHome"); });
+
+/* ================================================================
+   🦠 再塗装（サビ落とし・そのwazaの問題群から2問）
+================================================================ */
+let rpWazaId = null, rpSet = [], rpIdx = 0, rpScore = 0;
+function openRepaint(wazaId) {
+  const w = WAZAS.find((x) => x.id === wazaId);
+  if (!w) return;
+  vib(10);
+  rpWazaId = wazaId;
+  const pool = shuffleArr(wazaQuizPool(w).slice());
+  rpSet = pool.slice(0, Math.min(2, pool.length));
+  if (!rpSet.length) { renderHome(); showView("viewHome"); return; }
+  rpIdx = 0; rpScore = 0;
+  $("rpTitleTop").textContent = w.tool + " " + w.toolName + "の再塗装";
+  showView("viewRepaint");
+  $("repaintPlay").style.display = "block";
+  $("repaintResult").style.display = "none";
+  renderRPQ();
+}
+function renderRPQ() {
+  const q = rpSet[rpIdx];
+  $("rpProgress").textContent = "サビ落とし " + (rpIdx + 1) + "／" + rpSet.length + "問";
+  $("rpText").innerHTML = q.q;
+  $("rpExp").style.display = "none";
+  $("btnRPNext").style.display = "none";
+  const wrap = $("rpOpts");
+  wrap.innerHTML = "";
+  let answered = false;
+  q.opts.forEach((o, idx) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = (idx + 1) + ". " + o;
+    b.addEventListener("click", () => {
+      if (answered) return;
+      answered = true;
+      const correct = idx === q.ans;
+      if (correct) rpScore++;
+      wrap.querySelectorAll(".opt").forEach((x, xi) => { if (xi === q.ans) x.classList.add("correct"); else if (xi === idx) x.classList.add("wrong"); else x.classList.add("dim"); });
+      $("rpExp").innerHTML = q.exp;
+      $("rpExp").style.display = "block";
+      $("btnRPNext").style.display = "block";
+      $("btnRPNext").textContent = rpIdx < rpSet.length - 1 ? "つぎ →" : "サビ落とし完了 →";
+    });
+    wrap.appendChild(b);
+  });
+}
+$("btnRPNext").addEventListener("click", () => {
+  if (rpIdx < rpSet.length - 1) { rpIdx++; renderRPQ(); }
+  else {
+    markFresh(rpWazaId); addXP(10); renderXPHeader(); bumpRepaintCount();
+    justRepaintedId = rpWazaId;
+    $("repaintPlay").style.display = "none";
+    $("repaintResult").style.display = "block";
+    $("rpResultScore").textContent = rpScore + " / " + rpSet.length;
+  }
+});
+$("btnRPHome").addEventListener("click", () => { renderHome(); showView("viewHome"); });
+$("btnBackRP").addEventListener("click", () => { renderHome(); showView("viewHome"); });
+
+/* ================================================================
+   🙋 相棒に質問（volt-forgeの実装を正として移植・主=⚡即答／副=📮GitHubポスト）
+================================================================ */
+(function () {
+  const modal = $("askModal");
+  const free = $("askFree");
+  const preview = $("askPreview");
+  let picked = [];
+  function ctx() {
+    const lesson = cur ? (cur.tool + " " + cur.toolName + "「" + cur.title + "」") : "ホーム";
+    return "【WAZA FORGE（仕事の技道場）で勉強中】\nいま見ている技: " + lesson +
+      "\n質問者: 実務者（小学生にもわかる説明＋身近な例＋実務でどう使うかで教えてほしい）\n\n質問:\n";
+  }
+  function build() {
+    const qs = picked.slice();
+    if (free.value.trim()) qs.push(free.value.trim());
+    const body = qs.length ? qs.map((q) => "・" + q).join("\n") : "・（チップを選ぶか自由に書いてね）";
+    preview.textContent = ctx() + body;
+    return ctx() + body;
+  }
+  document.querySelectorAll(".qc").forEach((b) => b.addEventListener("click", () => {
+    const q = b.dataset.q;
+    if (picked.includes(q)) { picked = picked.filter((x) => x !== q); b.classList.remove("on"); }
+    else { picked.push(q); b.classList.add("on"); }
+    build();
+  }));
+  free.addEventListener("input", build);
+  $("askBtn").addEventListener("click", () => {
+    $("askCtxLine").innerHTML = "いま見ている技: <b>" + (cur ? (cur.tool + " " + cur.toolName) : "ホーム") + "</b>（自動で伝わる）";
+    modal.style.display = "flex"; build();
+  });
+  $("askClose").addEventListener("click", () => { modal.style.display = "none"; });
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+  function saveLog(q) {
+    try {
+      const log = JSON.parse(localStorage.getItem("forge-questions-v1") || "[]");
+      log.unshift({ app: "waza", lesson: cur ? cur.title : "", q: q, ts: Date.now() });
+      localStorage.setItem("forge-questions-v1", JSON.stringify(log.slice(0, 100)));
+    } catch (e) {}
+  }
+  $("askSend").addEventListener("click", () => {
+    const q = build();
+    saveLog(q);
+    window.open("https://claude.ai/new?q=" + encodeURIComponent(q), "_blank");
+  });
+  $("askNow").addEventListener("click", (e) => {
+    e.preventDefault();
+    const q = build();
+    saveLog(q);
+    const title = "🙋 " + (cur ? (cur.tool + " " + cur.toolName) : "質問");
+    window.open("https://github.com/pasarinobuhito0409-droid/waza-forge/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(q), "_blank");
+  });
+})();
+
+/* ================= 打刻: 真鍮プレートに焼き印（MOCK_WAZA.html移植・同日短縮） ================= */
+(function () {
+  const sp = $("splash");
+  const cv = $("splashCv");
+  cv.width = Math.max(2, cv.clientWidth * 2); cv.height = 460;
+  const c = cv.getContext("2d"); c.scale(2, 2);
+  const W = cv.width / 2, H = 230;
+  const SPLASH_KEY = "waza-forge-splash-day";
+  let already = false;
+  try {
+    const today = new Date().toDateString();
+    already = localStorage.getItem(SPLASH_KEY) === today;
+    localStorage.setItem(SPLASH_KEY, today);
+  } catch (e) {}
+  const SPEED = already ? 1.9 : 1.0;
+  let t = 0, done = false, doneSub = false;
+  const smoke = [];
+  function tick() {
+    if (done) return;
+    c.clearRect(0, 0, W, H);
+    const g = c.createLinearGradient(0, 60, 0, 180);
+    g.addColorStop(0, "#8a6f3e"); g.addColorStop(0.5, "#b08d4f"); g.addColorStop(1, "#775f34");
+    c.fillStyle = g; c.strokeStyle = "#5c4826"; c.lineWidth = 2;
+    const px = W / 2 - 150, py = 70, pw = 300, ph = 104;
+    c.beginPath();
+    c.moveTo(px + 10, py); c.lineTo(px + pw - 10, py); c.arcTo(px + pw, py, px + pw, py + 10, 10);
+    c.lineTo(px + pw, py + ph - 10); c.arcTo(px + pw, py + ph, px + pw - 10, py + ph, 10);
+    c.lineTo(px + 10, py + ph); c.arcTo(px, py + ph, px, py + ph - 10, 10);
+    c.lineTo(px, py + 10); c.arcTo(px, py, px + 10, py, 10); c.closePath();
+    c.fill(); c.stroke();
+    [[px + 14, py + 14], [px + pw - 14, py + 14], [px + 14, py + ph - 14], [px + pw - 14, py + ph - 14]].forEach((p) => {
+      c.fillStyle = "#5c4826"; c.beginPath(); c.arc(p[0], p[1], 4, 0, 7); c.fill();
+      c.strokeStyle = "#3d2f18"; c.beginPath(); c.moveTo(p[0] - 2.5, p[1] - 2.5); c.lineTo(p[0] + 2.5, p[1] + 2.5); c.stroke();
+    });
+    const phase = t < 40 ? 0 : t < 95 ? 1 : 2;
+    const heat = phase === 1 ? 1 : phase === 2 ? Math.max(0, 1 - (t - 95) / 50) : 0;
+    if (phase >= 1) {
+      c.save();
+      c.font = "900 54px Georgia, serif"; c.textAlign = "center";
+      c.fillStyle = "rgba(40,26,10," + (0.35 + 0.65 * Math.min(1, (t - 40) / 30)) + ")";
+      c.fillText("WAZA", W / 2, py + 66);
+      if (heat > 0) {
+        c.shadowColor = "rgba(255,120,30," + heat + ")"; c.shadowBlur = 22 * heat;
+        c.fillStyle = "rgba(255," + Math.round(140 + 80 * heat) + ",40," + (0.75 * heat) + ")";
+        c.fillText("WAZA", W / 2, py + 66);
+      }
+      c.restore();
+      c.font = "900 13px sans-serif"; c.fillStyle = "rgba(60,44,20,.9)"; c.textAlign = "center";
+      c.fillText("F O R G E ── 仕事の技道場", W / 2, py + 88);
+    }
+    if (phase < 2) {
+      const iy = phase === 0 ? -80 + (t / 40) * 130 : 50 + Math.sin(t * 0.5) * 1.2;
+      c.fillStyle = "#2b2b2e"; c.fillRect(W / 2 - 8, iy - 120, 16, 100);
+      c.fillStyle = "#464649"; c.fillRect(W / 2 - 42, iy - 24, 84, 26);
+      if (phase === 1) { c.fillStyle = "rgba(255,90,20,.85)"; c.fillRect(W / 2 - 42, iy - 4, 84, 5); }
+    }
+    if (phase === 1 && Math.random() < 0.5) smoke.push({ x: W / 2 + (Math.random() - 0.5) * 70, y: py + 40, r: 3 + Math.random() * 4, a: 0.5, vy: -0.7 - Math.random() * 0.5 });
+    smoke.forEach((s) => { s.y += s.vy; s.a -= 0.008; s.r += 0.12; if (s.a > 0) { c.fillStyle = "rgba(200,200,200," + s.a + ")"; c.beginPath(); c.arc(s.x, s.y, s.r, 0, 7); c.fill(); } });
+    if (phase === 2 && !doneSub) { doneSub = true; $("splashSub").style.opacity = 1; $("splashSkip").style.opacity = 1; if (navigator.vibrate) try { navigator.vibrate([25, 40, 15]); } catch (e) {} }
+    t += SPEED;
+    if (!done) requestAnimationFrame(tick);
+  }
+  tick();
+  function off() {
+    if (done) return;
+    done = true;
+    sp.classList.add("off");
+    setTimeout(() => { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 500);
+  }
+  sp.addEventListener("pointerdown", off);
+  setTimeout(off, already ? 4200 : 7600);
+})();
+
+/* ================= 背景: 親方の作業台（本物3D・MOCK_WAZA.html移植） ================= */
+(function () {
+  const holder = $("bg3d");
+  if (typeof THREE === "undefined") { holder.style.display = "none"; return; }
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { holder.style.display = "none"; return; }
+  const lowPerf = !!((window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
+  renderer.setPixelRatio(Math.min(lowPerf ? 1 : 2, devicePixelRatio || 1));
+  function rs() { renderer.setSize(Math.max(4, innerWidth), Math.max(4, innerHeight)); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); }
+  holder.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0c0e11, 7, 22);
+  const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
+  cam.position.set(0, 4.6, 7.5); cam.lookAt(0, 0, -1);
+  rs(); addEventListener("resize", rs);
+  scene.add(new THREE.AmbientLight(0x2a2620, 1.4));
+  const lamp = new THREE.SpotLight(0xffc078, 2.2, 18, 0.7, 0.55);
+  lamp.position.set(2.4, 6, 0.5); lamp.target.position.set(1.2, 0, -1);
+  scene.add(lamp); scene.add(lamp.target);
+  const cool = new THREE.DirectionalLight(0x5a7fb0, 0.35); cool.position.set(-5, 3, 4); scene.add(cool);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(20, 0.35, 10), new THREE.MeshStandardMaterial({ color: 0x4a4640, metalness: 0.55, roughness: 0.5 }));
+  top.position.set(0, -0.2, -1); scene.add(top);
+  function tool(x, z, ry, mk) { const g = mk(); g.position.set(x, 0.1, z); g.rotation.y = ry; scene.add(g); return g; }
+  tool(-2.6, -1.4, 0.5, () => {
+    const g = new THREE.Group();
+    const m = new THREE.MeshStandardMaterial({ color: 0x8a8f96, metalness: 0.8, roughness: 0.35 });
+    const a = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.06, 0.22), m); g.add(a);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.06, 1.0), m); b.position.set(0.7, 0, 0.55); g.add(b);
+    return g;
+  });
+  tool(1.4, -0.6, -0.35, () => {
+    const g = new THREE.Group();
+    const m = new THREE.MeshStandardMaterial({ color: 0x9aa2ad, metalness: 0.85, roughness: 0.3 });
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.05, 0.16), m); g.add(beam);
+    const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.05, 0.5), m); jaw.position.set(-0.8, 0, 0.18); g.add(jaw);
+    const jaw2 = jaw.clone(); jaw2.position.x = -0.45; g.add(jaw2);
+    return g;
+  });
+  tool(3.4, -2.0, 0.9, () => {
+    const s = new THREE.Shape();
+    s.moveTo(-0.5, -0.3); s.lineTo(0.5, -0.3); s.absarc(0.5, -0.1, 0.2, -Math.PI / 2, Math.PI / 2, false);
+    s.lineTo(-0.5, 0.1); s.absarc(-0.5, -0.1, 0.2, Math.PI / 2, Math.PI * 1.5, false);
+    const g = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }),
+      new THREE.MeshStandardMaterial({ color: 0x2f2f33, metalness: 0.7, roughness: 0.4 }));
+    g.rotation.x = -Math.PI / 2; return g;
+  });
+  const motes = [];
+  if (!lowPerf) {
+    for (let i = 0; i < 16; i++) {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.02, 6, 5), new THREE.MeshBasicMaterial({ color: 0xffd9a3, transparent: true, opacity: 0.35 }));
+      m.position.set(1.2 + (Math.random() - 0.5) * 3.4, 0.5 + Math.random() * 3.4, -1 + (Math.random() - 0.5) * 3);
+      scene.add(m); motes.push({ m, ph: Math.random() * 6.28 });
+    }
+  }
+  if (lowPerf) { renderer.render(scene, cam); return; } /* 低性能／reduced-motion時は静止画1枚で終了 */
+  let t = 0;
+  (function loop() {
+    t += 1 / 60;
+    if (!document.hidden) {
+      cam.position.x = Math.sin(t * 0.05) * 0.7;
+      cam.position.y = 4.6 + Math.sin(t * 0.04) * 0.15;
+      cam.lookAt(0.4, 0, -1);
+      motes.forEach((o) => { o.m.position.y += Math.sin(t * 0.6 + o.ph) * 0.0012; o.m.position.x += 0.0008; if (o.m.position.x > 3.2) o.m.position.x = -0.4; });
+      renderer.render(scene, cam);
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ================= 起動 ================= */
+renderHome();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
+}
+</script>
+</body>
+</html>

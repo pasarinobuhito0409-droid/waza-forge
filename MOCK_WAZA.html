@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>WAZA FORGE 完成イメージ ── 親方の作業場</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { background:#0c0e11; color:#e8e4da; font-family:system-ui,sans-serif; overflow-x:hidden; }
+  #bg3d { position:fixed; inset:0; z-index:0; }
+  #lampGlow { position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:radial-gradient(60% 45% at 62% 30%, rgba(255,190,110,.14) 0%, transparent 60%),
+               radial-gradient(120% 90% at 50% 20%, transparent 40%, rgba(4,5,7,.72) 100%); }
+  #app { position:relative; z-index:1; max-width:520px; margin:0 auto; padding:12px 12px 70px; }
+  h2 { font-size:13px; color:#a89c86; letter-spacing:.16em; margin:24px 2px 8px; display:flex; align-items:center; gap:8px; }
+  h2::before { content:""; width:22px; height:2px; background:linear-gradient(90deg,#e9a54a,transparent); }
+  .note { font-size:12px; color:#948a78; line-height:1.9; margin:2px 2px 10px; }
+
+  /* ガラス板UI（FORGEより一段リッチ） */
+  .glass { background:linear-gradient(160deg, rgba(38,36,30,.72), rgba(22,21,18,.78));
+    border:1px solid rgba(233,165,74,.22); border-radius:18px; padding:14px;
+    backdrop-filter:blur(8px); box-shadow:0 12px 40px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,160,.08); }
+
+  /* 打刻 */
+  #splash { position:fixed; inset:0; z-index:50; background:#0a0b0d; display:flex; align-items:center; justify-content:center; flex-direction:column; }
+  #splashCv { width:min(460px,94vw); height:230px; }
+  #splashSub { color:#8d8272; font-size:12px; letter-spacing:.3em; opacity:0; transition:1.2s; margin-top:6px; }
+  #splashSkip { position:absolute; bottom:26px; color:#565049; font-size:11px; }
+
+  /* SW風プロパティパネル（設定当て） */
+  .swpanel { background:#f2f3f5; color:#222; border-radius:12px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.55); }
+  .swtitle { background:linear-gradient(#e8ebef,#d5dae1); padding:8px 12px; font-size:12.5px; font-weight:800; color:#333; display:flex; align-items:center; gap:8px; border-bottom:1px solid #c2c9d2; }
+  .swtitle .ok { color:#1a8f3c; } .swtitle .ng { color:#c0392b; }
+  .swsec { border-bottom:1px solid #dfe3e9; }
+  .swsec .head { background:#e9edf2; padding:6px 12px; font-size:11.5px; font-weight:800; color:#4b5563; }
+  .swrow { display:flex; align-items:center; gap:8px; padding:8px 12px; font-size:12px; }
+  .swico { width:18px; text-align:center; color:#5b7fb9; font-weight:900; }
+  .swfield { flex:1; background:#fff; border:1px solid #b9c2cd; border-radius:4px; padding:6px 9px; color:#1e3f66; font-weight:700; }
+  .swfield.q { background:#fff8dc; border:2px dashed #e9a54a; color:#8a6100; cursor:pointer; text-align:center; }
+  .swfield.hit { background:#e8f7ec; border:2px solid #1a8f3c; color:#14602a; }
+  .swfield.miss { background:#fdeceb; border:2px solid #c0392b; color:#8f2318; animation:shake .4s; }
+  @keyframes shake { 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+  .choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .ch { padding:11px 14px; border-radius:12px; border:1px solid #4a4335; background:#221f1a; color:#e8dcc5; font-weight:800; font-size:12.5px; cursor:pointer; }
+  .ch:active { transform:scale(.97); }
+  .verdict { display:none; margin-top:10px; border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.85; }
+  .verdict.show { display:block; }
+
+  /* なぜ問答 */
+  .why .ch { width:100%; text-align:left; }
+
+  /* シャドーボード（ヒーロー予告） */
+  .board { position:relative; height:200px; border-radius:14px; overflow:hidden;
+    background:linear-gradient(#3d3225,#2b2318); border:1px solid #55452f; box-shadow:inset 0 0 40px rgba(0,0,0,.6); }
+  .peg { position:absolute; width:8px; height:8px; border-radius:50%; background:#191511; box-shadow:inset 0 1px 2px #000; }
+  .sil { position:absolute; border:2px dashed rgba(255,230,190,.25); border-radius:8px; }
+  .tool { position:absolute; display:flex; align-items:center; justify-content:center; font-size:34px; filter:drop-shadow(2px 4px 4px rgba(0,0,0,.6)); }
+  .tool.locked { filter:grayscale(1) brightness(.35); }
+  .boardcap { position:absolute; left:10px; bottom:8px; font-size:10.5px; color:#a89c86; background:rgba(12,10,8,.7); padding:3px 9px; border-radius:99px; }
+
+  .wazachip { display:inline-block; background:rgba(233,165,74,.14); border:1px solid rgba(233,165,74,.5); color:#f0c98a; font-weight:900; font-size:11px; padding:4px 12px; border-radius:999px; margin-bottom:8px; letter-spacing:.1em; }
+  .kbd { display:inline-block; background:#2a2620; border:1px solid #55452f; border-bottom-width:3px; border-radius:6px; padding:1px 8px; font-weight:900; font-size:11.5px; color:#f0c98a; }
+</style></head><body>
+<div id="bg3d"></div>
+<div id="lampGlow"></div>
+
+<div id="splash">
+  <canvas id="splashCv"></canvas>
+  <div id="splashSub">仕事の技を、体に焼き付ける。</div>
+  <div id="splashSkip">タップでスキップ</div>
+</div>
+
+<div id="app">
+
+  <h2>WAZA-001 設定当て ──「溝を掘る道具」</h2>
+  <div class="note">
+    まず<b>本物の実務画面</b>で現場を思い出せ。<br>
+    （君のスクショそのまま。図番だけ切除済み）
+  </div>
+  <div class="glass" style="padding:8px; margin-bottom:10px">
+    <img src="assets/waza001.png" alt="実務画面" style="width:100%; border-radius:10px; display:block">
+    <div class="note" style="margin:6px 2px 0; font-size:11px">↑ この画面の設定を、下で再現できるか？</div>
+  </div>
+  <div class="note">
+    <b>黄色い「？」をタップ</b>して正しい設定を当てろ。
+  </div>
+  <div class="glass">
+    <span class="wazachip">⚔ カット-スイープ</span>
+    <div class="swpanel">
+      <div class="swtitle"><span class="ok">✔</span><span class="ng">✕</span> カット - スイープ</div>
+      <div class="swsec"><div class="head">輪郭とパス(P)</div>
+        <div class="swrow"><span class="swico">◉</span><div class="swfield">スケッチ輪郭（断面の形）</div></div>
+        <div class="swrow"><span class="swico">〰</span><div class="swfield">パス＝通り道のスケッチ</div></div>
+      </div>
+      <div class="swsec"><div class="head">ガイドカーブ(C)</div>
+        <div class="swrow"><span class="swico">☝</span><div class="swfield q" id="q1">？？？ ← タップ</div></div>
+      </div>
+      <div class="swsec"><div class="head">開始点と終了点の正接(T)</div>
+        <div class="swrow"><span class="swico">↦</span><div class="swfield q" id="q2">終了点: ？？？ ← タップ</div></div>
+      </div>
+    </div>
+    <div class="choices" id="ch1" style="display:none">
+      <button class="ch" data-ok="1">モデルの実エッジ</button>
+      <button class="ch" data-ok="0">新しいスケッチ</button>
+      <button class="ch" data-ok="0">原点</button>
+    </div>
+    <div class="choices" id="ch2" style="display:none">
+      <button class="ch" data-ok="1">パス正接</button>
+      <button class="ch" data-ok="0">なし</button>
+      <button class="ch" data-ok="0">垂直</button>
+    </div>
+    <div class="verdict" id="v1"></div>
+  </div>
+
+  <h2>WAZA-001 なぜ問答</h2>
+  <div class="glass why">
+    <div class="note" style="margin-top:0">Q. ガイドカーブに<b>実エッジ</b>を選ぶのはなぜ？</div>
+    <div class="choices">
+      <button class="ch" data-w="1">親の形が変わっても自動で追従するから</button>
+      <button class="ch" data-w="0">描くのが速いから</button>
+      <button class="ch" data-w="0">色がきれいだから</button>
+    </div>
+    <div class="verdict" id="v2"></div>
+  </div>
+
+  <h2>育つシャドーボード ── Fableの一手</h2>
+  <div class="note">
+    技を1つ習得するたび、<b>親方の壁に工具が掛かる</b>。<br>
+    影（シルエット）とピタリ揃う快感。<br>
+    全部そろうと作業場のランプが全点灯。
+  </div>
+  <div class="glass" style="padding:10px">
+    <div class="board" id="board">
+      <div class="boardcap">習得 2 / 12（本編は覚えた技＝工具が増える）</div>
+    </div>
+  </div>
+
+  <h2>本編の骨格（このモックの先）</h2>
+  <div class="note">
+    ・出題の型: <b>設定当て／なぜ問答／手順並べ替え／実機ミッション</b><br>
+    ・ネタ供給: 君のスクショ→<b>そのまま問題の主役に</b>（図番だけ俺が切除）<br>
+    ・説明用のイラスト・図解画像は<b>Codex（コーデックス＝画像生成係）に俺が依頼</b>して量産<br>
+    ・v2標準（復習キュー・DAILY・🙋即答・XP）全部入り<br>
+    ・図番・案件情報は<b>絶対に載せない</b>（一般化ルール）
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+/* ================= 打刻: 真鍮プレートに焼き印 ================= */
+(function(){
+  const cv=document.getElementById("splashCv");
+  cv.width=Math.max(2,cv.clientWidth*2); cv.height=460;
+  const c=cv.getContext("2d"); c.scale(2,2);
+  const W=cv.width/2, H=230;
+  let t=0, done=false;
+  const smoke=[];
+  function tick(){
+    c.clearRect(0,0,W,H);
+    // 真鍮プレート
+    const g=c.createLinearGradient(0,60,0,180);
+    g.addColorStop(0,"#8a6f3e"); g.addColorStop(0.5,"#b08d4f"); g.addColorStop(1,"#775f34");
+    c.fillStyle=g; c.strokeStyle="#5c4826"; c.lineWidth=2;
+    const px=W/2-150, py=70, pw=300, ph=104;
+    c.beginPath();
+    c.moveTo(px+10,py); c.lineTo(px+pw-10,py); c.arcTo(px+pw,py,px+pw,py+10,10);
+    c.lineTo(px+pw,py+ph-10); c.arcTo(px+pw,py+ph,px+pw-10,py+ph,10);
+    c.lineTo(px+10,py+ph); c.arcTo(px,py+ph,px,py+ph-10,10);
+    c.lineTo(px,py+10); c.arcTo(px,py,px+10,py,10); c.closePath();
+    c.fill(); c.stroke();
+    // ネジ4つ
+    [[px+14,py+14],[px+pw-14,py+14],[px+14,py+ph-14],[px+pw-14,py+ph-14]].forEach(p=>{
+      c.fillStyle="#5c4826"; c.beginPath(); c.arc(p[0],p[1],4,0,7); c.fill();
+      c.strokeStyle="#3d2f18"; c.beginPath(); c.moveTo(p[0]-2.5,p[1]-2.5); c.lineTo(p[0]+2.5,p[1]+2.5); c.stroke(); });
+    // 焼き印の進行
+    const phase = t<40? 0 : t<95? 1 : 2;  // 0:降下 1:ジュッ 2:完成
+    const heat = phase===1 ? 1 : phase===2 ? Math.max(0,1-(t-95)/50) : 0;
+    // 文字（刻まれ）
+    if(phase>=1){
+      c.save();
+      c.font="900 54px Georgia, serif"; c.textAlign="center";
+      c.fillStyle = "rgba(40,26,10,"+(0.35+0.65*Math.min(1,(t-40)/30))+")";
+      c.fillText("WAZA", W/2, py+66);
+      if(heat>0){ c.shadowColor="rgba(255,120,30,"+heat+")"; c.shadowBlur=22*heat;
+        c.fillStyle="rgba(255,"+Math.round(140+80*heat)+",40,"+(0.75*heat)+")";
+        c.fillText("WAZA", W/2, py+66); }
+      c.restore();
+      c.font="900 13px sans-serif"; c.fillStyle="rgba(60,44,20,.9)"; c.textAlign="center";
+      c.fillText("F O R G E ── 仕事の技道場", W/2, py+88);
+    }
+    // 焼きごて（上から降りて戻る）
+    if(phase<2){
+      const iy = phase===0? -80+ (t/40)*130 : 50 + Math.sin(t*0.5)*1.2;
+      c.fillStyle="#2b2b2e"; c.fillRect(W/2-8, iy-120, 16, 100);
+      c.fillStyle="#464649"; c.fillRect(W/2-42, iy-24, 84, 26);
+      if(phase===1){ c.fillStyle="rgba(255,90,20,.85)"; c.fillRect(W/2-42, iy-4, 84, 5); }
+    }
+    // 煙
+    if(phase===1 && Math.random()<0.5) smoke.push({x:W/2+(Math.random()-0.5)*70, y:py+40, r:3+Math.random()*4, a:0.5, vy:-0.7-Math.random()*0.5});
+    smoke.forEach(s=>{ s.y+=s.vy; s.a-=0.008; s.r+=0.12;
+      if(s.a>0){ c.fillStyle="rgba(200,200,200,"+s.a+")"; c.beginPath(); c.arc(s.x,s.y,s.r,0,7); c.fill(); } });
+    if(phase===2 && !doneSub){ doneSub=true; document.getElementById("splashSub").style.opacity=1;
+      if(navigator.vibrate)try{navigator.vibrate([25,40,15])}catch(e){} }
+    t++;
+    if(!done) requestAnimationFrame(tick);
+  }
+  let doneSub=false;
+  tick();
+  const off=()=>{ done=true; document.getElementById("splash").style.display="none"; };
+  document.getElementById("splash").addEventListener("pointerdown",off);
+  setTimeout(off, 7600);
+})();
+
+/* ================= 背景: 親方の作業台（本物3D・手元ランプ） ================= */
+(function(){
+  const holder=document.getElementById("bg3d");
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+  function rs(){ renderer.setSize(Math.max(4,innerWidth), Math.max(4,innerHeight)); cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); }
+  holder.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.Fog(0x0c0e11, 7, 22);
+  const cam=new THREE.PerspectiveCamera(40,1,0.1,60);
+  cam.position.set(0,4.6,7.5); cam.lookAt(0,0,-1);
+  rs(); addEventListener("resize",rs);
+  scene.add(new THREE.AmbientLight(0x2a2620,1.4));
+  const lamp=new THREE.SpotLight(0xffc078, 2.2, 18, 0.7, 0.55);
+  lamp.position.set(2.4,6,0.5); lamp.target.position.set(1.2,0,-1);
+  scene.add(lamp); scene.add(lamp.target);
+  const cool=new THREE.DirectionalLight(0x5a7fb0,0.35); cool.position.set(-5,3,4); scene.add(cool);
+  // 天板
+  const top=new THREE.Mesh(new THREE.BoxGeometry(20,0.35,10),
+    new THREE.MeshStandardMaterial({color:0x4a4640,metalness:0.55,roughness:0.5}));
+  top.position.set(0,-0.2,-1); scene.add(top);
+  // 置かれた道具（抽象・シルエット寄り）
+  function tool(x,z,ry,mk){ const g=mk(); g.position.set(x,0.1,z); g.rotation.y=ry; scene.add(g); return g; }
+  tool(-2.6,-1.4,0.5,()=>{ // スコヤ風L
+    const g=new THREE.Group();
+    const m=new THREE.MeshStandardMaterial({color:0x8a8f96,metalness:0.8,roughness:0.35});
+    const a=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.06,0.22),m); g.add(a);
+    const b=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.06,1.0),m); b.position.set(0.7,0,0.55); g.add(b);
+    return g; });
+  tool(1.4,-0.6,-0.35,()=>{ // ノギス風
+    const g=new THREE.Group();
+    const m=new THREE.MeshStandardMaterial({color:0x9aa2ad,metalness:0.85,roughness:0.3});
+    const beam=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.05,0.16),m); g.add(beam);
+    const jaw=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.05,0.5),m); jaw.position.set(-0.8,0,0.18); g.add(jaw);
+    const jaw2=jaw.clone(); jaw2.position.x=-0.45; g.add(jaw2);
+    return g; });
+  tool(3.4,-2.0,0.9,()=>{ // 部品（角丸プレート）
+    const s=new THREE.Shape();
+    s.moveTo(-0.5,-0.3); s.lineTo(0.5,-0.3); s.absarc(0.5,-0.1,0.2,-Math.PI/2,Math.PI/2,false);
+    s.lineTo(-0.5,0.1); s.absarc(-0.5,-0.1,0.2,Math.PI/2,Math.PI*1.5,false);
+    const g=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:0.12,bevelEnabled:true,bevelSize:0.02,bevelThickness:0.02,bevelSegments:2}),
+      new THREE.MeshStandardMaterial({color:0x2f2f33,metalness:0.7,roughness:0.4}));
+    g.rotation.x=-Math.PI/2; return g; });
+  // 微細な埃（ランプ光の中）
+  const motes=[];
+  for(let i=0;i<16;i++){ const m=new THREE.Mesh(new THREE.SphereGeometry(0.02,6,5),
+    new THREE.MeshBasicMaterial({color:0xffd9a3,transparent:true,opacity:0.35}));
+    m.position.set(1.2+(Math.random()-0.5)*3.4, 0.5+Math.random()*3.4, -1+(Math.random()-0.5)*3);
+    scene.add(m); motes.push({m,ph:Math.random()*6.28}); }
+  let t=0;
+  (function loop(){
+    t+=1/60;
+    if(!document.hidden){
+      cam.position.x=Math.sin(t*0.05)*0.7;
+      cam.position.y=4.6+Math.sin(t*0.04)*0.15;
+      cam.lookAt(0.4,0,-1);
+      motes.forEach(o=>{ o.m.position.y+=Math.sin(t*0.6+o.ph)*0.0012; o.m.position.x+=0.0008; if(o.m.position.x>3.2)o.m.position.x=-0.4; });
+      renderer.render(scene,cam);
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ================= 設定当て（第1問=今日のスイープ） ================= */
+(function(){
+  let solved={q1:false,q2:false};
+  function wire(qid, chid, okText, whyText){
+    const q=document.getElementById(qid), box=document.getElementById(chid);
+    q.addEventListener("click",()=>{ box.style.display="flex"; });
+    box.querySelectorAll(".ch").forEach(b=>b.addEventListener("click",()=>{
+      const v=document.getElementById("v1");
+      if(b.dataset.ok==="1"){
+        q.textContent=okText; q.classList.remove("q","miss"); q.classList.add("hit");
+        box.style.display="none"; solved[qid]=true;
+        v.className="verdict show"; v.style.cssText="background:#15271b;border:1px solid #2e7d4f;color:#c8ecd2";
+        v.innerHTML = solved.q1&&solved.q2 ? "⚫ <b>完全再現！+5XP</b><br>"+whyText+"<br><br>🔧 シャドーボードに<b>スイープの技</b>が掛かった！"
+          : "⭕ 正解。<br>"+whyText;
+        if(solved.q1&&solved.q2) unlockTool();
+        if(navigator.vibrate)try{navigator.vibrate([15,25,15])}catch(e){}
+      } else {
+        q.classList.add("miss");
+        const v1=document.getElementById("v1");
+        v1.className="verdict show"; v1.style.cssText="background:#2a1512;border:1px solid #a5432f;color:#f2c4b8";
+        v1.innerHTML="❌ おしい。<br>実務のコツを思い出せ——<br>「描き直さない、<b>参照する</b>」。";
+        setTimeout(()=>q.classList.remove("miss"),450);
+      }
+    }));
+  }
+  wire("q1","ch1","エッジ<2>（モデルの実エッジ）","実エッジ参照なら<br>親の形が変わっても<b>自動追従</b>。");
+  wire("q2","ch2","終了点: パス正接","出口の向きがパスと揃い<br>継ぎ目が<b>なめらか</b>になる。");
+})();
+
+/* ================= なぜ問答 ================= */
+(function(){
+  document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener("click",()=>{
+    const v=document.getElementById("v2");
+    if(b.dataset.w==="1"){
+      v.className="verdict show"; v.style.cssText="background:#15271b;border:1px solid #2e7d4f;color:#c8ecd2";
+      v.innerHTML="⭕ そのとおり。<br><br>スケッチでなぞり直すと<br>元形状が変わった時に<b>ズレて死ぬ</b>。<br>実エッジ＝生きた参照。<br>「描くな、参照しろ」が親方の教え。";
+    } else {
+      v.className="verdict show"; v.style.cssText="background:#2a1512;border:1px solid #a5432f;color:#f2c4b8";
+      v.innerHTML="❌ 速さや見た目じゃない。<br><b>変更に強いかどうか</b>で選ぶのが実務。";
+    }
+    if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
+  }));
+})();
+
+/* ================= シャドーボード ================= */
+let unlockTool=(function(){
+  const board=document.getElementById("board");
+  const slots=[
+    {x:8,y:14,w:64,h:120,e:"📏",got:true},
+    {x:86,y:18,w:110,h:44,e:"🔧",got:true},
+    {x:86,y:78,w:110,h:44,e:"⚙",got:false},
+    {x:210,y:14,w:64,h:64,e:"🪛",got:false,sweep:true},
+    {x:210,y:92,w:64,h:64,e:"🔩",got:false},
+    {x:288,y:14,w:56,h:140,e:"🔨",got:false}
+  ];
+  const tools=[];
+  slots.forEach(s=>{
+    const peg=document.createElement("div"); peg.className="peg";
+    peg.style.left=(s.x+s.w/2-4)+"px"; peg.style.top=(s.y-6)+"px"; board.appendChild(peg);
+    const sil=document.createElement("div"); sil.className="sil";
+    sil.style.left=s.x+"px"; sil.style.top=s.y+"px"; sil.style.width=s.w+"px"; sil.style.height=s.h+"px";
+    board.appendChild(sil);
+    const tl=document.createElement("div"); tl.className="tool"+(s.got?"":" locked");
+    tl.style.left=s.x+"px"; tl.style.top=s.y+"px"; tl.style.width=s.w+"px"; tl.style.height=s.h+"px";
+    tl.textContent=s.e; board.appendChild(tl);
+    tools.push({s,tl});
+  });
+  return function(){
+    const t=tools.find(x=>x.s.sweep);
+    if(t){ t.tl.classList.remove("locked");
+      t.tl.animate([{transform:"translateY(-30px)",opacity:0},{transform:"translateY(0)",opacity:1}],{duration:500,easing:"cubic-bezier(.2,.8,.2,1)"});
+      const cap=board.querySelector(".boardcap"); if(cap) cap.textContent="習得 3 / 12 ── スイープの技を獲得！"; }
+  };
+})();
+</script>
+</body></html>
